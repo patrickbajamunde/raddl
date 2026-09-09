@@ -1,110 +1,91 @@
 import mongoose from "mongoose";
 
-const methodResults = new mongoose.Schema({
-    method1Results: { type: String },
-    method2Results: { type: String },
-    method3Results: { type: String },
-    method4Results: { type: String },
-    method5Results: { type: String },
-    method6Results: { type: String },
-})
-
 const roaModel = new mongoose.Schema({
-    labCode: {
+    itemNo: {
         type: String,
     },
 
-    customerCode: {
+    sampleNo: {
         type: String,
     },
 
-    sampleDescription: {
+    fieldSampleID: {
         type: String,
     },
 
+    nameOfOwner: {
+        type: String,
+    },
 
+    address: {
+        type: String,
+    },
+
+    species: {
+        type: String,
+    },
+
+    age: {
+        type: String
+    },
+
+    sex: {
+        type: String,
+    },
     result: {
         type: String
     },
-
-    results: methodResults,
-
-    testMethod: {
+    flotation: {
         type: String
     },
-})
-
-
-const physicResults = new mongoose.Schema({
-    physc1Result: { type: String },
-    physc2Result: { type: String },
-    physc3Result: { type: String },
-    physc4Result: { type: String },
-    physc5Result: { type: String },
-    physc6Result: { type: String },
-})
-
-const physicModel = new mongoose.Schema({
-    labCode: {
-        type: String,
-    },
-
-    customerCode: {
-        type: String,
-    },
-
-    sampleDescription: {
-        type: String,
-    },
-
-    results: physicResults,
-
-    testMethod: {
+    sedimentation: {
         type: String
     },
-})
-
-const methodology = new mongoose.Schema({
-    method1: { type: String },
-    method2: { type: String },
-    method3: { type: String },
-    method4: { type: String },
-    method5: { type: String },
-    method6: { type: String },
-})
-
-const phyMethodology = new mongoose.Schema({
-    physical1: { type: String },
-    physical2: { type: String },
-    physical3: { type: String },
-    physical4: { type: String },
-    physical5: { type: String },
-    physical6: { type: String },
-})
-
-const interpretationTable = new mongoose.Schema({
-    parameter1: { type: String },
-    parameter2: { type: String },
-    parameter3: { type: String },
-    parameter4: { type: String },
-    data1: { type: String },
-    data2: { type: String },
-    data3: { type: String },
-    data4: { type: String },
-    data5: { type: String },
-    data6: { type: String },
-    data7: { type: String },
-    data8: { type: String },
-    data9: { type: String },
-    data10: { type: String },
-    data11: { type: String },
-    data12: { type: String },
-    data13: { type: String },
-    data14: { type: String },
-    data15: { type: String },
-    data16: { type: String },
-    data17: { type: String },
-    data18: { type: String },
+    spRatio: {
+        type: String
+    },
+    interpretation: {
+        type: String
+    },
+    snRatio: {
+        type: String
+    },
+    packedCellVolume: {
+        type: String
+    },
+    hemoglobin: {
+        type: String
+    },
+    redBlood: {
+        type: String
+    },
+    whiteBlood: {
+        type: String
+    },
+    heterophils: {
+        type: String
+    },
+    lymphocytes: {
+        type: String
+    },
+    eosinophils: {
+        type: String
+    },
+    monocytes: {
+        type: String
+    },
+    basophils: {
+        type: String
+    },
+    platelets: {
+        type: String
+    },
+    bacteCount: {
+        type: String
+    },
+    bacteIdentified: {
+        type: String
+    }
 })
 
 const reportSchema = new mongoose.Schema({
@@ -135,44 +116,38 @@ const reportSchema = new mongoose.Schema({
 
     reportId: {
         type: String,
+    },
+
+    requestId: {
+        type: String,
         unique: true
-    },
-
-    analyzedBy: {
-        type: String,
-    },
-
-    analystPRC: {
-        type: String,
-    },
-    position: {
-        type: String,
-    },
-
-    analyzedBy2: {
-        type: String,
-    },
-    analystPRC2: {
-        type: String,
-    },
-    position2: {
-        type: String,
     },
 
     status: {
         type: String,
     },
 
-    sampleSource: {
+    purpose: {
         type: String,
     },
 
-    method: methodology,
-    physicalMethod: phyMethodology,
-    interpretation: interpretationTable,
+    dateCollected: {
+        type: String,
+    },
+
+    labCode: {
+        type: String,
+    },
+
+    testMethod: {
+        type: String,
+    },
+
+    sampleType: {
+        type: String,
+    },
 
     roaDetails: [roaModel],
-    physicalDetails: [physicModel],
 
     user: {
         type: mongoose.Schema.Types.ObjectId,
@@ -182,19 +157,15 @@ const reportSchema = new mongoose.Schema({
     userName: {
         type: String,
     },
-    url:{
+    url: {
         type: String,
     },
     qrCode: {
         type: String,
     },
 
-    PhysMethodSelected : {
-        type: String,
-    },
-    ChemSelectedMethod : {
-        type: String,
-    },
+    analyzedBy: [],
+    interpretationTable: []
 
 
 })

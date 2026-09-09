@@ -1,10 +1,12 @@
 import React, { use, useEffect, useState } from 'react'
 import './styles/arf.css'
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import Page2 from './rabies/Page2';
 import Page3 from './rabies/Page3';
 import Page1 from './rabies/Page1';
+import Page4 from './rabies/Page4';
+import image1 from '../components/images/DA2.png';
 
 function Rabies() {
 
@@ -98,6 +100,9 @@ function Rabies() {
     dateSubmitted: "",
     dateCollected: "",
     samplingTime: "",
+    otherIllness: "",
+    otherSiteOfbite: "",
+    signature: "",
   }
 
   const customerCategory = (clientType) => {
@@ -207,6 +212,21 @@ function Rabies() {
 
   const [selectedSpecimen, setSelectedSpecimen] = useState([]);
 
+  const currentDate = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  const [page, setPage] = useState(1)
+
+  const nextPage = () => {
+    setPage((p) => p + 1)
+  }
+
+  const previousPage = () => {
+    setPage((p) => p - 1)
+  }
 
 
   const requestIdGenerator = (clientType) => {
@@ -231,7 +251,7 @@ function Rabies() {
     const raddl = 'RADDL';
     const fr = 'FR';
 
-    const formCode = '002'
+    const formCode = '001'
     const defaultSequence = '0000';
 
     return `${year}-${raddl}-${fr}-${formCode}-${defaultSequence}`;
@@ -332,10 +352,40 @@ function Rabies() {
       })
   }
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [page]);
+
   return (
 
-    <div className='d-flex mt-3 '>
-      <div className=' analysis card container-fluid shadow-sm border bordered-darker  mb-5'>
+    <>
+      <div className='col w-100 position-fixed z-3 p-2 d-flex align-items-center' style={{ background: '#38406eff' }}>
+        <div className='pe-3'>
+          <img src={image1} alt="description" className='image-style' />
+        </div>
+        <div className='border-end border-opacity-50 border-white border-2 pe-3'>
+          <span className='fw-bold text-white fs-5'>LIMS</span>
+        </div>
+        <div className='ps-3'>
+          <span className='text-white'>Analysis Request Form — Rabies</span>
+        </div>
+
+        <div className='position-absolute end-0 pe-4 '>
+          <div className='d-inline-block  pe-3'>
+            <Link to='/Dco/Home/' className='text-white'>
+              <i class="bi bi-house-fill fs-5"></i>
+            </Link>
+
+          </div>
+          <div className='d-inline-block border-start border-white border-2 border-opacity-50 ps-3 text-white opacity-50  '>
+            <i class="bi bi-calendar-check pe-2"></i>
+            <span>{currentDate}</span>
+          </div>
+        </div>
+      </div>
+
+
+      <div className='d-flex mt-5 w-75 container justify-content-center'>
         <div className='row g-6'>
           <div className='message col-md-4'>
             {successMessage && (
@@ -344,41 +394,54 @@ function Rabies() {
               </div>
             )}
           </div>
-          <div className='head container rounded-top' style={{ backgroundColor: '#003e8fff' }}>
-            <div className='mt-1'>
-              <i className='bi bi-info-circle text-white fs-5 ms-1 me-1' />
-              <span className='ms-2 fs-5 text-white'>ANALYSIS REQUEST FORM (RABIES)</span>
-            </div>
-          </div>
 
-          <form className='mt-3 mb-4' onSubmit={submitForm}>
 
-            <Page1
-              request={request}
-              inputHandler={inputHandler}
-              checkboxHandler={checkboxHandler}
-            />
+          <form className='mt-5 mb-4' onSubmit={submitForm}>
+            {page === 1 &&
+              <Page1
+                request={request}
+                inputHandler={inputHandler}
+                checkboxHandler={checkboxHandler}
+              />
+            }
 
-            
-            <Page2
-              request={request}
-              inputHandler={inputHandler}
-              checkboxHandler={checkboxHandler}
-            />
-            <Page3
-              request={request}
-              inputHandler={inputHandler}
-              checkboxHandler={checkboxHandler}
-            />
+            {page === 2 &&
+              <Page2
+                request={request}
+                inputHandler={inputHandler}
+                checkboxHandler={checkboxHandler}
+              />
+            }
 
-            <div className='col-md-6 gap-3 offset-md-6 d-flex justify-content-end pe-3'>
-              <button type="button" className="btn btn-primary col-md-3" onClick={submitForm}>Submit Request</button>
+
+            {page === 3 &&
+              <Page3
+                request={request}
+                inputHandler={inputHandler}
+                checkboxHandler={checkboxHandler}
+              />
+            }
+
+            {page === 4 &&
+              <Page4
+                setRequest={setRequest}
+                request={request}
+              />
+            }
+
+
+            <div className='col d-flex align-item-center justify-content-end gap-3'>
+              <button type="button" className='btn btn-primary px-5' onClick={previousPage} disabled={page === 1}>Back</button>
+              {page === 4 ?
+                <button type="button" className="btn btn-success px-5" onClick={submitForm}>Submit</button>
+                :
+                <button type="button" className="btn btn-primary px-5" onClick={nextPage}>Next</button>
+              }
             </div>
           </form>
         </div>
       </div>
-
-    </div>
+    </>
   )
 }
 

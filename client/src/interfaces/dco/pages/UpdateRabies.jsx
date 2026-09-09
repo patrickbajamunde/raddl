@@ -80,6 +80,8 @@ function UpdateRabies({ request, setRequest, common }) {
         dateSubmitted: "",
         dateCollected: "",
         samplingTime: "",
+        otherIllness: "",
+        otherSiteOfbite: ""
     }
 
     const customerCategory = (clientType) => {
@@ -329,7 +331,7 @@ function UpdateRabies({ request, setRequest, common }) {
 
     return (
 
-        <div className='d-flex mt-3 '>
+        <div className='d-flex mt-4 '>
             <div className=' analysis card container-fluid shadow-sm border bordered-darker  mb-5'>
                 <div className='row g-6'>
                     <div className='message col-md-4'>
@@ -367,7 +369,8 @@ function UpdateRabies({ request, setRequest, common }) {
                         />
 
                         <div className='col-md-6 gap-3 offset-md-6 d-flex justify-content-end pe-3'>
-                            <button type="button" className="btn btn-primary col-md-3" onClick={submitForm}>Update Request</button>
+                            <button type='button' className="btn btn-primary col-md-2" onClick={() => navigate(backRoute)}>Back</button>
+                            <button type="button" className="btn btn-primary col-md-3 fw-bold" onClick={submitForm}>Update Request</button>
                         </div>
                     </form>
                 </div>

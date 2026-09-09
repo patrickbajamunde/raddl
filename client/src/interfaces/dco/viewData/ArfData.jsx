@@ -3,7 +3,7 @@ import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useLocation, useNavigate } from 'react-router-dom'
 import './styles/arfData.css'
-import ArfGenSample from "../generatePdf/ArfGenSample";
+import Arf from "../generatePdf/Arf";
 
 
 function ArfData() {
@@ -204,8 +204,9 @@ function ArfData() {
                     {requestData ? (
                         <>
                             <div className='row card-header text-white ' style={{ backgroundColor: '#003e8fff' }}>
-                                <div className="col-auto rounded-circle justify-content-center d-flex align-items-center px-3 bg-white bg-opacity-25">
-                                    <i className='bi bi-file-earmark-text fs-1' />
+                                <div className="rounded-circle justify-content-center d-flex align-items-center bg-white bg-opacity-25 mt-3"
+                                    style={{ width: '80px', height: '80px' }}>
+                                    <i className='bi bi-file-earmark-text fs-2' />
                                 </div>
                                 <div className="col ">
                                     <div className="row">
@@ -234,7 +235,6 @@ function ArfData() {
                                             <span className='fw-bold text-secondary'>LOCATION OF FARM</span>
                                             <span className='fs-5 fw-semibold'>{requestData.locOfFarm || '-'}</span>
                                         </div>
-
                                     </div>
                                 </div>
                                 <div className='col'>
@@ -691,14 +691,10 @@ function ArfData() {
 
 
                     <div className="d-flex flex-wrap gap-2 justify-content-center pb-4 mt-4">
-                        <div className="btn btn-primary text-white">
-                            <ArfGenSample requestId={requestData ? requestData._id : null}
-                                icon={<span className='text-white fw-bold'>Generate PDF</span>}
-                            />
-                        </div>
+                    
                         <button className="btn btn-success fw-bold">
                             <Link
-                                to={`/Dco/updateArf/${id}`}
+                                to={`/Dco/updateRequest/${id}`}
                                 type="button"
                                 className="btn p-0 border-0 text-white fw-bold" state={{ from: `/Dco/requestDetails/${id}` }}>Edit Request
                             </Link>

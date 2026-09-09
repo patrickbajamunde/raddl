@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import DataTable from "react-data-table-component";
 import { useNavigate } from "react-router-dom";
-import ArfGenSample from "../generatePdf/ArfGenSample";
+import Arf from "../generatePdf/Arf";
 import axios from "axios";
 import { Link } from "react-router-dom";
 
@@ -79,18 +79,9 @@ export default function CornProgram() {
         },
         
         {
-            name: "Test Method",
-            /*cell: (row) => (
-                <div style={{
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap", // This is the key change: prevents text from wrapping
-                    maxWidth: "200px"
-                }}>
-                    {row.sampleDetails.map(s => s.methodReq)}
-                </div>
-            ),
-            sortable: true,*/
+            name: "Form",
+            selector: (row) => row.type,
+            sortable: true,
         },
         {
             name: "Action",
@@ -103,12 +94,12 @@ export default function CornProgram() {
                         type="button"
                         className="btn p-0 border-0"><i className="bi bi-pencil-square text-success "></i>
                     </Link>
-                    <ArfGenSample
+                    <Arf
                         requestId={row._id}
                         icon={<i className="bi bi-box-arrow-down text-primary"></i>}
                         disabledIcon={<i className="bi bi-box-arrow-down text-secondary"></i>}
                     />
-                    <Link to={`/Dco/requestDetails/${row._id}`} state={{ from: '/Dco/CornProgram/' }} type="button" className="btn p-0 border-0"><i className="bi bi-eye"></i></Link>
+                    <Link to={`/Dco/requestData/${row._id}`} state={{ from: '/Dco/CornProgram/' }} type="button" className="btn p-0 border-0"><i className="bi bi-eye"></i></Link>
                 </div>
             ),
         },

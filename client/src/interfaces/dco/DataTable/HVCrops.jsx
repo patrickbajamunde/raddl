@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import DataTable from "react-data-table-component";
 import { useNavigate } from "react-router-dom";
-import ArfGenSample from "../generatePdf/ArfGenSample";
+import Arf from "../generatePdf/Arf";
 import axios from "axios";
 import { Link } from "react-router-dom";
 
@@ -80,17 +80,8 @@ export default function HVCrops() {
 
         {
             name: "Form",
-            /*cell: (row) => (
-                <div style={{
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap", // This is the key change: prevents text from wrapping
-                    maxWidth: "200px"
-                }}>
-                    {row.sampleDetails.map(s => s.methodReq)}
-                </div>
-            ),
-            sortable: true,*/
+            selector: (row) => row.type,
+            sortable: true,
         },
 
         {
@@ -104,32 +95,18 @@ export default function HVCrops() {
                         type="button"
                         className="btn p-0 border-0"><i className="bi bi-pencil-square text-success "></i>
                     </Link>
-                    <ArfGenSample
+                    <Arf
                         requestId={row._id}
                         icon={<i className="bi bi-box-arrow-down text-primary"></i>}
                         disabledIcon={<i className="bi bi-box-arrow-down text-secondary"></i>}
                     />
-                    <Link to={`/Dco/requestDetails/${row._id}`} state={{ from: '/Dco/HVCrops/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
-                    <Link to={`/Dco/rabiesDetails/${row._id}`} state={{ from: '/Dco/HVCrops/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
+                   
+                    <Link to={`/Dco/requestData/${row._id}`} state={{ from: '/Dco/HVCrops/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
                 </div>
             ),
         },
-    ];
+    ]; 
 
-    const handleDelete = (row) => {
-        const confirmDelete = window.confirm(
-            `Are you sure you want to delete ${row.sampleDescription}?`
-        );
-        if (confirmDelete) {
-            const updatedData = data.filter((item) => item.itemNo !== row.itemNo);
-            setData(updatedData);
-        }
-    };
-
-
-    const handleAction = (row) => {
-        alert(`Action clicked for ${row.sampleDescription}`);
-    };
 
     // Filter the data based on the search term
     React.useEffect(() => {

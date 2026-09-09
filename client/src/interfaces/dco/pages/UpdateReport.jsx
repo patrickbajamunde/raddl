@@ -6,6 +6,9 @@ import { RoaModal } from '../components/modal/Modal';
 import { PhysicalModal } from '../components/modal/PhysicalModal';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import QRCode from 'qrcode';
+import { TestMethods, InterpretResults, InterpretResultsHeader } from '../forms/roaTable/ReportTable';
+import { components } from 'react-select';
+import Creatable from 'react-select/creatable';
 
 function UpdateReport() {
 
@@ -21,104 +24,6 @@ function UpdateReport() {
     return `${year}-${month}-${rfcal}-${roa}-${numberSeries}`
   }
 
-  const interpretationPreset = {
-        'water': {
-            parameter1: '',
-            parameter2: '',
-            parameter3: '',
-            parameter4: '',
-            data1: '',
-            data2: '',
-            data3: '',
-            data4: '',
-            data5: '',
-            data6: '',
-            data7: '',
-            data8: '',
-            data9: '',
-            data10: '',
-            data11: '',
-            data12: '',
-            data13: '',
-            data14: '',
-            data15: '',
-            data16: '',
-            data17: '',
-            data18: '',
-        },
-        'rice and corn': {
-            parameter1: 'pH or soil reaction:',
-            parameter2: 'Nitrogen(N):',
-            parameter3: 'Phosphorus(P):',
-            parameter4: 'Potassium(K):',
-            data1: 'Intensely acidic       =   < 5.0',
-            data2: 'L =  Low                           =     0-2 %OM',
-            data3: 'L = Low                           =     0-2 ppm',
-            data4: 'D = Deficient    ',
-            data5: 'Moderately acidic  =  5.1– 5.5',
-            data6: 'ML = Moderately Low  =    2.1 – 3.5 %OM',
-            data7: 'ML = Moderately Low  =   2.1-6 ppm',
-            data8: 'Slightly acidic          =  5.6 –  6.5',
-            data9: 'MH =  Moderately High = 3.6-4.5 %OM  ',
-            data10: 'MH =  Moderately High =   6.1-10 ppm',
-            data11: 'S = Sufficient    ',
-            data12: 'Neutral                     =  6.6 – 7.0',
-            data13: 'H = High                            =   4.6-5.5 %OM',
-            data14: 'H = High                            =  10.1-15 ppm',
-            data15: 'Slightly alkaline       =  7.1 – 8.0',
-            data16: 'VH = Very High                =   >5.5 %OM',
-            data17: 'VH = Very High              =   15.1->20 ppm',
-            data18: '',
-        },
-        'high value': {
-            parameter1: 'pH or soil reaction:',
-            parameter2: 'Nitrogen(N):',
-            parameter3: 'Phosphorus(P):',
-            parameter4: 'Potassium(K):',
-            data1: 'Intensely acidic       =   < 5.0',
-            data2: 'L =  Low                           =     0-2 %OM',
-            data3: 'L = Low                           =     0-6 ppm',
-            data4: 'D = Deficient    ',
-            data5: 'Moderately acidic  =  5.1– 5.5',
-            data6: 'ML = Moderately Low  =    2.1 – 3.5 %OM',
-            data7: 'ML = Moderately Low  =   7-10 ppm',
-            data8: 'Slightly acidic          =  5.6 –  6.5',
-            data9: 'H =  High                         = 3.6-4.5 %OM',
-            data10: 'MH =  Moderately High =   11-15 ppm',
-            data11: 'S = Sufficient    ',
-            data12: 'Neutral                     =  6.6 – 7.0',
-            data13: 'VH = Very High                =   >4.5 %OM ',
-            data14: 'H = High                            =  16-20 ppm ',
-            data15: 'Slightly alkaline       =  7.1 – 8.0',
-            data16: '',
-            data17: 'VH = Very High                =   >20 ppm',
-            data18: '',
-        },
-        'regular soil': {
-            parameter1: 'pH or soil reaction:',
-            parameter2: 'Nitrogen(N):',
-            parameter3: 'Phosphorus(P):',
-            parameter4: 'Potassium(K):',
-            data1: 'Intensely acidic       =   < 5.0',
-            data2: 'L = Low          = <2.0 % OM',
-            data3: 'L = Low           = <10 ppm',
-            data4: 'D = Deficient    = < 75 ppm',
-            data5: 'Moderately acidic  =  5.1– 5.5',
-            data6: 'M = Medium = 2.1-4.5 % OM',
-            data7: 'M = Medium = 10-20 ppm',
-            data8: 'Slightly acidic          =  5.6 –  6.5',
-            data9: 'H = High         = >4.5 % OM',
-            data10: 'H = High         = >20 ppm',
-            data11: 'S = Sufficient    = > 75 ppm',
-            data12: 'Neutral                     =  6.6 – 7.0',
-            data13: '',
-            data14: '',
-            data15: 'Slightly alkaline       =  7.1 – 8.0',
-            data16: '',
-            data17: '',
-            data18: '',
-        }
-    }
 
   const report = {
     customerName: "",
@@ -131,23 +36,13 @@ function UpdateReport() {
     analyzedBy: "",
     status: "For release",
     sampleSource: "",
-    method: [{
-      method1: '',
-      method2: '',
-      method3: '',
-      method4: '',
-      method5: '',
-      method6: '',
-    }],
-    physicalMethod: [{
-      physical1: '',
-      physical2: '',
-      physical3: '',
-      physical4: '',
-      physical5: '',
-      physical6: ''
-    }],
-    interpretation: interpretationPreset['regular soil']
+    url: '',
+    qrCode: '',
+    purpose: '',
+    dateCollected: '',
+    labCode: '',
+    testMethod: '',
+    sampleType: '',
   }
 
   const analystPRC = (analyzedBy) => {
@@ -161,125 +56,29 @@ function UpdateReport() {
 
   const designation = (analyzedBy) => {
     const DesignationTable = {
-      "MARYFRANIE I. BELANO, RChT": "Laboratory Analyst",
-      "KRIZZA ASHLEY V. BALOLOY, RChT": "Laboratory Analyst",
-      "JENNIS A. RABLANDO, RChT": "Laboratory Analyst"
+      "JULIE ANN C. SIARES": "Laboratory Analyst",
+      "MA. CRISSA F. JARANILLA": "Laboratory Analyst",
+      "CARL VINCENT DC. SARGENTO": "Laboratory Analyst",
+      "MA. CRISTINA V. CANON": "Laboratory Analyst",
+      "MARIAH NICKOLE T. GARCIA": "Laboratory Analyst",
+      "QUENNIE MAE M. BELANO": "Laboratory Analyst",
+      "QUELLY JEAN O. CAÑON": "Laboratory Analyst"
     }
     return DesignationTable[analyzedBy] || "";
   }
 
-
-  const ParameterName = (method) => {
-    const parameterTable = {
-      "pH|(1 Soil: 1 H2O)": "pH - Potentiometric Method",
-      "EC|(mS/cm)": "EC - Conductometric Method",
-      "%OM": "OM/N - Walkley-Black Method",
-      "%N": "OM/N - Walkley-Black Method",
-      "P|(ppm)": "P - Olsen P Method",
-      "N|(STK)": "N - STK Method",
-      "P|(STK)": "P - STK Method",
-      "K|(STK)": "K - STK Method",
-      "NO3-N|(ppm)": "NO3-N - Kjeldahl Method",
-      "PO4|(ppm)": "PO4 - Vanadomolybdate Method",
-      "%MC": "MC - Gravimetric Method",
-      "Cu|(ppm)": "DTPA Method using AAS",
-      "Zn|(ppm)": "DTPA Method using AAS",
-      "Fe|(ppm)": "DTPA Method using AAS",
-      "Mn|(ppm)": "DTPA Method using AAS",
-      "%WHC": "WHC - Tapping Method",
-      "%SAND": "TEXTURE - Hydrometer Method",
-      "%SILT": "TEXTURE - Hydrometer Method",
-      "%CLAY": "TEXTURE - Hydrometer Method",
-    }
-    return parameterTable[method] || "";
-  }
-
-
-  const methodName = (testMethod) => {
-    const methodTable = {
-      'NPK - STK Method': 'NPK - STK Method',
-      'DTPA Method using AAS': 'DTPA Method using AAS',
-      'pH, EC, OM, NPK': 'pH - Potentiometric Method, EC - Conductometric Method, OM/N - Walkley-Black Method, P - Olsen P Method, K - STK Method',
-      'Water Analysis': 'NO3-N - Kjeldahl Method, PO4 - Vanadomolybdate Method',
-      'TEXTURE': 'TEXTURE - Hydrometer Method',
-      '%MC, %WHC, TEXTURE': 'MC - Gravimetric Method, WHC - Tapping Method, TEXTURE - Hydrometer Method'
-    }
-
-    return methodTable[testMethod] || "";
-  }
-
-  const methodGroup = {
-    '': {
-      method1: '',
-      method2: '',
-      method3: '',
-      method4: '',
-      method5: '',
-      method6: ''
-    },
-    'NPK - STK Method': {
-      method1: 'pH|(1 Soil: 1 H2O)',
-      method2: 'N|(STK)',
-      method3: 'P|(STK)',
-      method4: 'K|(STK)',
-      method5: '',
-      method6: ''
-    },
-    'DTPA Method using AAS': {
-      method1: 'Cu|(ppm)',
-      method2: 'Zn|(ppm)',
-      method3: 'Fe|(ppm)',
-      method4: 'Mn|(ppm)',
-      method5: '',
-      method6: '',
-    },
-    'pH, EC, OM, NPK': {
-      method1: 'pH|(1 Soil: 1 H2O)',
-      method2: 'EC|(mS/cm)',
-      method3: '%OM',
-      method4: '%N',
-      method5: 'P|(ppm)',
-      method6: 'K|(STK)'
-    },
-    '': {
-      physical1: '',
-      physical2: '',
-      physical3: '',
-      physical4: '',
-      physical5: '',
-      physical6: ''
-    },
-    'Water Analysis': {
-      method1: 'NO3-N|(ppm)',
-      method2: 'PO4|(ppm)',
-      method3: '',
-      method4: '',
-      method5: '',
-      method6: ''
-    },
-    'TEXTURE': {
-      physical1: '%SAND',
-      physical2: '%SILT',
-      physical3: '%CLAY',
-      physical4: 'CLASSIFICATION',
-      physical5: '',
-      physical6: ''
-    },
-    '%MC, %WHC, TEXTURE': {
-      physical1: '%MC',
-      physical2: '%WHC',
-      physical3: '%SAND',
-      physical4: '%SILT',
-      physical5: '%CLAY',
-      physical6: 'CLASSIFICATION'
-    }
-  }
+  const analystList = [
+    "JULIE ANN C. SIARES",
+    "MA. CRISSA F. JARANILLA",
+    "CARL VINCENT DC. SARGENTO",
+    "MA. CRISTINA V. CANON",
+    "MARIAH NICKOLE T. GARCIA",
+    "QUENNIE MAE M. BELANO",
+    "QUELLY JEAN O. CAÑON"
+  ]
 
 
   const [result, setResult] = useState(report);
-  const [interpretationType, setInterpretationType] = useState('regular soil');
-  const [ChemMethodSets, SetChemMethodSets] = useState('')
-  const [PhysMethodSets, SetPhysMethodSets] = useState('')
 
   //date setState
   const [dateFrom, setDateFrom] = useState('');
@@ -287,58 +86,35 @@ function UpdateReport() {
 
   //modal setState
   const [showModal, setShowModal] = useState(false)
-  const [physicalModal, setPhysicalModal] = useState(false)
 
   const [roaReport, setRoaReport] = useState([]) //holds sample details in an array
-  const [physicalReport, setPhysicalReport] = useState([])
 
   const [reportDetails, setReportDetails] = useState({
-    labCode: '',
-    customerCode: '',
-    sampleDescription: '',
-    results: {
-      method1Results: ''
-    },
-    testMethod: ''
+    sampleNo: '',
+    fieldSampleID: '',
+    address: '',
+    species: '',
+    age: '',
+    sex: '',
+    result: '',
+    flotation: '',
+    sedimentation: '',
+    spRatio: '',
+    interpretation: '',
+    snRatio: '',
+    hemoglobin: '',
+    redBlood: '',
+    whiteBlood: '',
+    heterophils: '',
+    lymphocytes: '',
+    eosinophils: '',
+    monocytes: '',
+    basophils: '',
+    platelets: '',
   });// state of report details before change in the modal
 
+  const [counter, setCounter] = useState(1);
 
-  const handleMethodSets = (e) => {
-    const newType = e.target.value;
-    SetChemMethodSets(newType);
-    setResult({
-      ...result,
-      method: methodGroup[newType]
-    })
-  }
-
-  const handlePhysMethodSets = (e) => {
-    const newType = e.target.value;
-    SetPhysMethodSets(newType);
-    setResult({
-      ...result,
-      physicalMethod: methodGroup[newType]
-    })
-  }
-
-  const handleInterpretationTypeChange = (e) => {
-    const newType = e.target.value;
-    setInterpretationType(newType);  // Only for UI state
-    setResult({
-      ...result,
-      interpretation: interpretationPreset[newType]  // Only send interpretation data
-    });
-  };
-
-  const [physicalDetails, setPhysicalDetails] = useState({
-    labCode: '',
-    customerCode: '',
-    sampleDescription: '',
-    results: {
-      physc1Result: ''
-    },
-    testMethod: ''
-  })
 
   const [editingIndex, setEditingIndex] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -347,6 +123,15 @@ function UpdateReport() {
   const location = useLocation();
   const backRoute = location.state?.from || "/Dco/ForRelease/"
   const navigate = useNavigate()
+  const [analystMenuOpen, setAnalystMenuOpen] = useState(false);
+  const [selectedValue, setSelectedValue] = useState([]);
+  const [inputs, setInputs] = useState([
+    {
+      result: "",
+      status: ""
+    }
+  ])
+
 
   const qrGenerator = async (url) => {
     if (!url || url.trim() === '') return;
@@ -408,19 +193,11 @@ function UpdateReport() {
       if (value.trim() !== '') {
         qrGenerator(value);  // Generate QR code when URL is entered
       }
-    } else if (name === 'PhysMethodSelected') {
-      const method = methodGroup[value];
+    } else if (dataset.array && dataset.index !== undefined) {
+      const idx = parseInt(dataset.index);
       setResult({
         ...result,
-        [name]: value,
-        physicalMethod: method
-      });
-    } else if (name === 'ChemSelectedMethod') {
-      const method = methodGroup[value];
-      setResult({
-        ...result,
-        [name]: value,
-        method: method
+        roaDetails: result.roaDetails.map((item, index) => index === idx ? { ...item, [name]: value } : item)
       })
     }
     else {
@@ -483,63 +260,28 @@ function UpdateReport() {
 
   }
 
-  const physicalInputHandler = (name, value, parent) => {
-    if (parent) {
-      setPhysicalDetails(prev => ({
-        ...prev,
-        [parent]: {
-          ...prev[parent],
-          [name]: value
-        }
-      }));
-    } else {
-      setPhysicalDetails(prev => ({ ...prev, [name]: value }))
-    }
-  }
 
   const openEditModal = (index, testMethod) => {
     const reportToEdit = result.roaDetails[index];
     setReportDetails({
-      customerCode: reportToEdit.customerCode,
-      labCode: reportToEdit.labCode,
-      sampleDescription: reportToEdit.sampleDescription,
-      results: {
-        method1Results: reportToEdit.results?.method1Results || '',
-        method2Results: reportToEdit.results?.method2Results || '',
-        method3Results: reportToEdit.results?.method3Results || '',
-        method4Results: reportToEdit.results?.method4Results || '',
-        method5Results: reportToEdit.results?.method5Results || '',
-        method6Results: reportToEdit.results?.method6Results || '',
-      },
-      testMethod: testMethod || reportToEdit.testMethod
+      itemNo: reportToEdit.itemNo,
+      sampleNo: reportToEdit.sampleNo,
+      fieldSampleID: reportToEdit.fieldSampleID,
+      nameOfOwner: reportToEdit.nameOfOwner,
+      address: reportToEdit.address,
+      species: reportToEdit.species,
+      age: reportToEdit.age,
+      sex: reportToEdit.sex,
+      result: reportToEdit.result
     });
     setEditingIndex(index);
     setIsEditing(true);
     setShowModal(true)
   };
 
-  const physicalEditModal = (index, testMethod) => {
-    const physicalReport = result.physicalDetails[index];
-    setPhysicalDetails({
-      customerCode: physicalReport.customerCode,
-      labCode: physicalReport.labCode,
-      sampleDescription: physicalReport.sampleDescription,
-      results: {
-        physc1Result: physicalReport.results?.physc1Result || '',
-        physc2Result: physicalReport.results?.physc2Result || '',
-        physc3Result: physicalReport.results?.physc3Result || '',
-        physc4Result: physicalReport.results?.physc4Result || '',
-        physc5Result: physicalReport.results?.physc5Result || '',
-        physc6Result: physicalReport.results?.physc6Result || '',
-      },
-      testMethod: testMethod || physicalReport.testMethod
-    })
-    setEditingIndex(index);
-    setIsEditing(true);
-    setPhysicalModal(true)
-  };
 
-  const deleteReport = (index) => {
+
+  const deleteEntry = (index) => {
     if (window.confirm("Are you sure you want to delete this report?")) {
       const updatedReport = result.roaDetails.filter((_, i) => i !== index);
       setResult({
@@ -549,16 +291,38 @@ function UpdateReport() {
     }
   }
 
-  const deletePhysical = (index) => {
-    if (window.confirm("Are you sure you want to delete this report?")) {
-      const updatedPhysical = result.physicalDetails.filter((_, i) => i !== index);
-      setResult({
-        ...result,
-        physicalDetails: updatedPhysical
-      });
-    }
+  const addSelectedValue = (value) => {
+    const analyzedBy = result.analyzedBy.map((analyst) => analyst.name)
+    const currentValue = [...analyzedBy, value];
+
+    const selectedAnalyst = currentValue.map((name) => ({
+      name: name,
+      position: designation(name)
+    }))
+
+    setResult({
+      ...result,
+      analyzedBy: selectedAnalyst
+    })
   }
 
+  const removeSelectedValue = (value) => {
+    const analyzedBy = result.analyzedBy.map((analyst) => analyst.name)
+    const currentValue = analyzedBy.filter((n) => n !== value);
+
+    const selectedAnalyst = currentValue.map((name) => ({
+      name: name,
+      position: designation(name)
+    }))
+
+    setResult({
+      ...result,
+      analyzedBy: selectedAnalyst
+    })
+  }
+
+  const analystNames = (result.analyzedBy || []).map((analyst) => analyst.name)
+  const availableValues = analystList.filter(item => !analystNames.includes(item));
 
   const submitReport = (e) => {
     e.preventDefault();
@@ -570,10 +334,16 @@ function UpdateReport() {
         roaDetails: updatedReport
       });
     } else {
-      const updatedReport = result.roaDetails ? [...result.roaDetails, reportDetails] : [reportDetails];
+      const updatedReport = result.roaDetails ?? [];
+
+      const newEntries = Array(parseInt(counter)).fill(null).map((_, index) => ({
+        ...reportDetails,
+        itemNo: updatedReport.length + index + 1,
+        sampleNo: parseInt(reportDetails.sampleNo) + index,
+      }));
       setResult({
         ...result,
-        roaDetails: updatedReport
+        roaDetails: [...updatedReport, ...newEntries]
       });
     }
     setReportDetails({
@@ -590,35 +360,7 @@ function UpdateReport() {
     setEditingIndex(null);
   }
 
-  const submitPhysical = (e) => {
-    e.preventDefault();
-    if (isEditing && editingIndex !== null) {
-      const updatedPhysical = [...result.physicalDetails];
-      updatedPhysical[editingIndex] = physicalDetails
-      setResult({
-        ...result,
-        physicalDetails: updatedPhysical
-      });
-    } else {
-      const updatedPhysical = result.roaDetails ? [...result.physicalDetails, physicalDetails] : [physicalDetails];
-      setResult({
-        ...result,
-        physicalDetails: updatedPhysical
-      });
-    }
-    setPhysicalDetails({
-      labCode: '',
-      customerCode: '',
-      sampleDescription: '',
-      results: {
-        physc1Result: ''
-      },
-      testMethod: ''
-    });
-    setPhysicalModal(false);
-    setIsEditing(false);
-    setEditingIndex(null);
-  }
+
 
 
   const submitForm = async (e) => {
@@ -637,48 +379,14 @@ function UpdateReport() {
           dateIssued: "",
           reportId: "",
           analyzedBy: "",
-          analyzedBy2: "",
           sampleSource: "",
-          method: {
-            method1: '',
-            method2: '',
-            method3: '',
-            method4: '',
-            method5: '',
-            method6: '',
-          },
-          physicalMethod: {
-            physical1: '',
-            physical2: '',
-            physical3: '',
-            physical4: '',
-            physical5: '',
-            physical6: ''
-          },
-          interpretation: {
-            parameter1: '',
-            parameter2: '',
-            parameter3: '',
-            parameter4: '',
-            data1: '',
-            data2: '',
-            data3: '',
-            data4: '',
-            data5: '',
-            data6: '',
-            data7: '',
-            data8: '',
-            data9: '',
-            data10: '',
-            data11: '',
-            data12: '',
-            data13: '',
-            data14: '',
-            data15: '',
-            data16: '',
-            data17: '',
-            data18: '',
-          },
+          url: '',
+          qrCode: '',
+          purpose: '',
+          dateCollected: '',
+          labCode: '',
+          testMethod: '',
+          sampleType: '',
         })
         console.log("Report created successfully.")
       })
@@ -697,14 +405,109 @@ function UpdateReport() {
         setResult(null)
       })
   }, [id]);
+
+
   function formatDateForInput(dateStr) {
     if (!dateStr) return "";
     const date = new Date(dateStr);
     return date.toISOString().split("T")[0];
   }
 
+  const columns = TestMethods(result.testMethod)
+  const table = InterpretResults(result.testMethod)
+  const header = InterpretResultsHeader(result.testMethod)
+
+  const interpretInputHandler = (index, key, value) => {
+    const inputValue = result.interpretationTable.map((row, i) => i === index ? { ...row, [key]: value } : row)
+
+    setInputs(inputValue)
+    setResult({
+      ...result,
+      interpretationTable: inputValue
+    })
+  }
+
+  const addField = () => {
+    setResult({
+      ...result,
+      interpretationTable: [...result.interpretationTable, { result: "", status: "" }]
+    })
+  }
+
+  const deleteField = (index) => {
+    setResult({
+      ...result,
+      interpretationTable: result.interpretationTable.filter((_, i) => i !== index)
+    })
+  };
+
+  const selectOptions = [
+    { value: '', label: 'Choose...' },
+    { value: 'CAPRINE ARTHRITIS ENCEPHALITIS VIRUS ANTIBODY DETECTION - ELISA', label: 'CAPRINE ARTHRITIS ENCEPHALITIS VIRUS ANTIBODY DETECTION - ELISA' },
+    { value: 'INFECTIOUS LARYNGOTRACHEITIS VIRUS ANTIBODY DETECTION - ELISA', label: 'INFECTIOUS LARYNGOTRACHEITIS VIRUS ANTIBODY DETECTION - ELISA' },
+    { value: 'Q FEVER (Coxiella burnetii) ANTIBODY DETECTION - ELISA', label: 'Q FEVER (Coxiella burnetii) ANTIBODY DETECTION - ELISA' },
+    { value: 'INFECTIOUS BURSAL DISEASE VIRUS ANTIBODY DETECTION - ELISA', label: 'INFECTIOUS BURSAL DISEASE VIRUS ANTIBODY DETECTION - ELISA' },
+    { value: 'INFLUENZA A VIRUS ANTIBODY DETECTION - ELISA', label: 'INFLUENZA A VIRUS ANTIBODY DETECTION - ELISA' },
+    { value: 'BRUCELLOSIS (Brucella abortus, Brucella melitensis, Brucella suis) ANTIBODY DETECTION - ELISA', label: 'BRUCELLOSIS (Brucella abortus, Brucella melitensis, Brucella suis) ANTIBODY DETECTION - ELISA' },
+    { value: 'FECALYSIS (FLOTATION AND SEDIMENTATION TECHNIQUE)', label: 'FECALYSIS (FLOTATION AND SEDIMENTATION TECHNIQUE)' },
+    { value: 'McMASTER COUNTING TECHNIQUE', label: 'McMASTER COUNTING TECHNIQUE' },
+    { value: 'CLINICAL HEMATOLOGY (Complete Blood Count)', label: 'CLINICAL HEMATOLOGY (Complete Blood Count)' },
+    { value: 'NECROPSY', label: 'NECROPSY' },
+    { value: 'BACTERIAL ISOLATION AND IDENTIFICATION - 2', label: 'BACTERIAL ISOLATION AND IDENTIFICATION - 2' }
+  ];
+
+  const selectChange = (selectOptions) => {
+    setResult(prev => ({
+      ...prev,
+      testMethod: selectOptions.value
+    }))
+  }
+
+  const selectValue = (testMethod) => {
+    return testMethodOptions.find(option => option.value === testMethod) || null;
+  }
+
+  const [testMethodOptions, setTestMethodOptions] = useState(selectOptions);
+
+
+  const addTestMethod = (testMethod) => {
+    const newTestMethod = { value: testMethod, label: testMethod, __isCustom: true }
+    setTestMethodOptions(prevOptions => [
+      ...prevOptions,
+      newTestMethod
+    ])
+    setResult(prev => ({ ...prev, testMethod }))
+  }
+
+  const removeTestMethod = (testMethod) => {
+    setTestMethodOptions(prevOptions => prevOptions.filter(option => option.value !== testMethod));
+  }
+
+  const customOption = (props) => {
+    return (
+      <components.Option {...props}>
+        <div className="d-flex justify-content-between align-items-center">
+          <span>{props.data.label}</span>
+          {props.data.__isCustom && (
+            <button
+              type="button"
+              className="btn btn-sm btn-link text-danger p-0 ms-2"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                props.selectProps.onRemoveOption(props.data.value);
+              }}
+            >
+              <i className="bi bi-x-lg"></i>
+            </button>
+          )}
+        </div>
+      </components.Option>
+    );
+  };
+
   return (
-    <div className='d-flex mt-3'>
+    <div className='d-flex mt-4'>
       <div className='analysis card container-fluid shadow-sm border bordered-darker mb-5'>
         <div className='row g-6'>
           <div className='head container rounded-top' style={{ backgroundColor: '#003e8fff' }}>
@@ -719,105 +522,133 @@ function UpdateReport() {
               <label className='form-label'>G-drive Folder URL:</label>
               <input type="text" className="form-control border-dark" name='url' onChange={inputHandler} value={result.url} placeholder="Enter link here" />
             </div>
+
             <div className='card p-4 mb-3 shadow-sm border'>
               <h5 className='mb-4 text-primary fw-bold'>Report Details</h5>
-              <div className="row g-4">
-
-                <div className="col-md-6">
-                  <label htmlFor="clientType" className='form-label'>Report Id: </label>
-                  <input type="tel" className="date form-control border-dark" name='reportId' onChange={inputHandler} value={result.reportId} placeholder="" />
-                </div>
-
-                <div className="col-md-6">
-                  <label htmlFor="clientType" className=' form-label '>Analyzed By: </label>
-                  <select className='form-select border-dark' name='analyzedBy' onChange={inputHandler} value={result.analyzedBy}>
-                    <option defaultValue="Choose...">Choose...</option>
-                    <option value="MARYFRANIE I. BELANO, RChT">Maryfranie I. Belano</option>
-                    <option value="KRIZZA ASHLEY V. BALOLOY, RChT">Krizza Ashley V. Baloloy</option>
-                    <option value="JENNIS A. RABLANDO, RChT">Jennis A. Reblando</option>
-                  </select>
+              <div className='row g-4'>
+                <div className='col-md-6'>
+                  <label className='form-label'>Report Id: </label>
+                  <input type="text" className="date form-control border-dark" name='reportId' id='reportId' onChange={inputHandler} value={result.reportId} placeholder="" />
                 </div>
 
                 <div className='col-md-6'>
                   <label className='form-label '>Date Issued: </label>
-                  <input type="date" className="date form-control border-dark" name='dateIssued' onChange={inputHandler} value={formatDateForInput(result.dateIssued)} placeholder="" />
+                  <input type="date" className="date form-control border-dark" name='dateIssued' onChange={inputHandler} value={result.dateIssued} placeholder="" />
                 </div>
+
 
                 <div className='col-md-6'>
-                  <label className='form-label'>Analyzed By: </label>
-                  <select className='form-select border-dark' name='analyzedBy2' onChange={inputHandler} value={result.analyzedBy2}>
-                    <option defaultValue="Choose...">Choose...</option>
-                    <option value="MARYFRANIE I. BELANO, RChT">Maryfranie I. Belano</option>
-                    <option value="KRIZZA ASHLEY V. BALOLOY, RChT">Krizza Ashley V. Baloloy</option>
-                    <option value="JENNIS A. RABLANDO, RChT">Jennis A. Reblando</option>
-                  </select>
+                  <div className='position-relative'>
+                    <label className='form-label'>Analyzed By</label>
+                    <div className='form-control border-dark d-flex flex-wrap align-items-center gap-1 ' onClick={() => setAnalystMenuOpen((open) => !open)}>
+                      {result.analyzedBy.length === 0 ? (
+                        <span>Choose analysts...</span>
+                      ) : (
+                        result.analyzedBy.map((value, index) => (
+                          <span key={index} className='bg-primary bg-opacity-50 text-white  rounded-4 p-1' style={{ fontSize: 11 }}>
+                            {value.name}
+                            <button
+                              className='ms-2 text-dark border-0 bg-transparent'
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                removeSelectedValue(value.name);
+                              }}
+                              style={{ cursor: 'pointer', fontSize: 12 }}
+                            >
+                              X
+                            </button>
+                          </span>
+                        ))
+                      )}
+
+                    </div>
+                    {analystMenuOpen && (
+                      <div className='card mt-1 border border-dark position-absolute w-100 z-3'>
+                        {availableValues.map((analyst, index) => (
+                          <span key={index} className='button mb-1 px-3 ' onClick={() => { addSelectedValue(analyst) }}>
+                            {analyst}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                <div className="col-md-6">
+
+
+                <div className="col-md-6 ">
                   <label className='form-label '>Date Received: </label>
-                  <input type="date" className="date form-control border-dark" name='dateReceived' onChange={inputHandler} value={formatDateForInput(result.dateReceived)} placeholder="" />
+                  <input type="date" className="date form-control border-dark" name='dateReceived' onChange={inputHandler} value={result.dateReceived} placeholder="" />
                 </div>
 
-                <div className='col-md-6'>
+                <div className="col-md-6 ">
+                  <label className='form-label '>Purpose: </label>
+                  <input type="text" className="date form-control border-dark" name='purpose' onChange={inputHandler} value={result.purpose} placeholder="" />
+                </div>
+
+                <div className='col-md-6 mt-3'>
                   {/*Date Performed*/}
                   <div className="col">
                     <div className='col-md'>
-                      <div className='row'>
-                        <label className=" col-md-3 col-form-label">Date Performed:</label>
-                        <div className='col-md-9'>
-                          <input type="text" className="date form-control border-dark" id="datePerformed" name="datePerformed" onChange={inputHandler} value={result.datePerformed} placeholder="" />
+                      <label className=" col-md-3 col-form-label">Date Performed:</label>
+                      <div className='col-auto'>
+                        <input type="text" className="date form-control border-dark" id="datePerformed" name="datePerformed" onChange={inputHandler} value={result.datePerformed} placeholder="" />
+                      </div>
+                    </div>
+
+
+                  </div>
+                </div>
+
+
+                <div className="col-md-6">
+                  <label className='form-label '>Date of Collection: </label>
+                  <input type="date" className="date form-control border-dark" name='dateCollected' onChange={inputHandler} value={result.dateCollected} placeholder="" />
+                </div>
+                <div className="col-md-6">
+                  <div className=" row mt-4">
+
+                    {/*FROM*/}
+                    <div className="col-sm-5">
+                      <div className="row ">
+                        <label className="col-sm-4 col-form-label">From</label>
+                        <div className="col-md-8">
+                          <input
+                            type="date"
+                            className="form-control border-dark"
+                            id="datePerformedFrom"
+                            name="datePerformedFrom"
+                            onChange={inputHandler}
+                            value={dateFrom}
+                          />
                         </div>
                       </div>
                     </div>
 
-                    <div className=" row mt-4">
-
-                      {/*FROM*/}
-                      <div className="col-sm-5">
-                        <div className="row ">
-                          <label className="col-sm-4 col-form-label">From</label>
-                          <div className="col-md-8">
-                            <input
-                              type="date"
-                              className="form-control border-dark"
-                              id="datePerformedFrom"
-                              name="datePerformedFrom"
-                              onChange={inputHandler}
-                              value={dateFrom}
-
-                            />
-                          </div>
+                    {/*TO*/}
+                    <div className="col-sm-5">
+                      <div className="row ">
+                        <label className="col-sm-4 col-form-label ">To</label>
+                        <div className="col-md-8">
+                          <input
+                            type="date"
+                            className="form-control border-dark"
+                            id="datePerformedTo"
+                            name="datePerformedTo"
+                            onChange={inputHandler}
+                            value={dateTo}
+                          />
                         </div>
                       </div>
+                    </div>
 
-                      {/*TO*/}
-                      <div className="col-sm-5">
-                        <div className="row ">
-                          <label className="col-sm-4 col-form-label ">To</label>
-                          <div className="col-md-8">
-                            <input
-                              type="date"
-                              className="form-control border-dark"
-                              id="datePerformedTo"
-                              name="datePerformedTo"
-                              onChange={inputHandler}
-                              value={dateTo}
-
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/*BUTTON*/}
-                      <div className='col-sm d-flex align-items-center justify-content-center'>
-                        <button type='button' className='btn btn-primary' onClick={addDateRange}><i className="bi bi-plus-lg fs-8"></i></button>
-                      </div>
+                    {/*BUTTON*/}
+                    <div className='col-sm d-flex align-items-center justify-content-center'>
+                      <button type='button' className='btn btn-primary' onClick={addDateRange}><i className="bi bi-plus-lg fs-8"></i></button>
                     </div>
                   </div>
                 </div>
               </div>
-
-
             </div>
 
             <div className='container-fluid shadow-sm border border-secondary border-1 mt-3' />
@@ -840,11 +671,6 @@ function UpdateReport() {
                   <label className='form-label'>Address:</label>
                   <input type="text" className="date form-control border-dark" name='customerAddress' onChange={inputHandler} value={result.customerAddress} placeholder="Street, Barangay, City" />
                 </div>
-
-                <div className='col-md-6'>
-                  <label className='form-label'>Sample Source:</label>
-                  <input type="text" className="date form-control border-dark" name='sampleSource' onChange={inputHandler} value={result.sampleSource} placeholder="Street, Barangay, City" />
-                </div>
               </div>
             </div>
 
@@ -852,184 +678,51 @@ function UpdateReport() {
 
             <div className='card p-4 mb-3 mt-3 shadow-sm border'>
               <h5 className='mb-4 text-primary fw-bold'>Chemical Analysis Result</h5>
-              <div className='row g-4 mb-3'>
-                <div className='col-md-2'>
-                  <label className='form-label'>Test Method</label>
-                  <select className='form-select border-dark' name='ChemSelectedMethod' value={result.ChemSelectedMethod} onChange={inputHandler}>
-                    <option value="">Choose...</option>
-                    <option value="NPK - STK Method">NPK - STK Method</option>
-                    <option value="DTPA Method using AAS">DTPA Method using AAS</option>
-                    <option value="pH, EC, OM, NPK">pH, EC, OM, NPK</option>
-                    <option value="Water Analysis">Water Analysis</option>
-                  </select>
-                </div>
-              </div>
+
               <div className='row g-4'>
-                <div className='col-md-2'>
-                  <label className='form-label'>First Parameter</label>
-                  <select className='form-select border-dark' name='method1' data-parent='method' onChange={inputHandler} value={result.method.method1}>
-                    <option value="">Choose...</option>
-                    <option value="pH|(1 Soil: 1 H2O)">pH (1 Soil: 1 H2O)</option>
-                    <option value="EC|(mS/cm)">EC (mS/cm)</option>
-                    <option value="%OM">%OM</option>
-                    <option value="%N">%N</option>
-                    <option value="P|(ppm)">P (ppm)</option>
-                    <option value="N|(STK)">N (STK)</option>
-                    <option value="P|(STK)">P (STK)</option>
-                    <option value="K|(STK)">K (STK)</option>
-                    <option value="NO3-N|(ppm)">NO3-N (ppm)</option>
-                    <option value="PO4|(ppm)">PO4 (ppm)</option>
-                    <option value="%MC">%MC</option>
-                    <option value="Cu|(ppm)">Cu (ppm)</option>
-                    <option value="Zn|(ppm)">Zn (ppm)</option>
-                    <option value="Fe|(ppm)">Fe (ppm)</option>
-                    <option value="Mn|(ppm)">Mn (ppm)</option>
-                  </select>
+                <div className='col-md-6'>
+                  <label className='form-label'>Laboratory Code</label>
+                  <input type='text' className='form-control border-dark' name='labCode' value={result.labCode} onChange={inputHandler} />
                 </div>
 
-                {result.method.method1?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Second Parameter</label>
-                    <select className='form-select border-dark' name='method2' data-parent='method' onChange={inputHandler} value={result.method.method2}>
-                      <option value="">Choose...</option>
-                      <option value="pH|(1 Soil: 1 H2O)">pH (1 Soil: 1 H2O)</option>
-                      <option value="EC|(mS/cm)">EC (mS/cm)</option>
-                      <option value="%OM">%OM</option>
-                      <option value="%N">%N</option>
-                      <option value="P|(ppm)">P (ppm)</option>
-                      <option value="N|(STK)">N (STK)</option>
-                      <option value="P|(STK)">P (STK)</option>
-                      <option value="K|(STK)">K (STK)</option>
-                      <option value="NO3-N|(ppm)">NO3-N (ppm)</option>
-                      <option value="PO4|(ppm)">PO4 (ppm)</option>
-                      <option value="%MC">%MC</option>
-                      <option value="Cu|(ppm)">Cu (ppm)</option>
-                      <option value="Zn|(ppm)">Zn (ppm)</option>
-                      <option value="Fe|(ppm)">Fe (ppm)</option>
-                      <option value="Mn|(ppm)">Mn (ppm)</option>
-                    </select>
-                  </div>
-                )}
+                <div className='col-md-6'>
+                  <label className='form-label'>Test Method</label>
+                  <Creatable
+                    styles={{
+                      control: (baseStyles) => ({
+                        ...baseStyles,
+                        borderColor: 'black',
+                        borderRadius: '6px',
+                      }),
+                    }}
 
-                {result.method.method2?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Third Parameter</label>
-                    <select className='form-select border-dark' name='method3' data-parent='method' onChange={inputHandler} value={result.method.method3}>
-                      <option value="">Choose...</option>
-                      <option value="pH|(1 Soil: 1 H2O)">pH (1 Soil: 1 H2O)</option>
-                      <option value="EC|(mS/cm)">EC (mS/cm)</option>
-                      <option value="%OM">%OM</option>
-                      <option value="%N">%N</option>
-                      <option value="P|(ppm)">P (ppm)</option>
-                      <option value="N|(STK)">N (STK)</option>
-                      <option value="P|(STK)">P (STK)</option>
-                      <option value="K|(STK)">K (STK)</option>
-                      <option value="NO3-N|(ppm)">NO3-N (ppm)</option>
-                      <option value="PO4|(ppm)">PO4 (ppm)</option>
-                      <option value="%MC">%MC</option>
-                      <option value="Cu|(ppm)">Cu (ppm)</option>
-                      <option value="Zn|(ppm)">Zn (ppm)</option>
-                      <option value="Fe|(ppm)">Fe (ppm)</option>
-                      <option value="Mn|(ppm)">Mn (ppm)</option>
-                    </select>
-                  </div>
-                )}
+                    options={testMethodOptions}
+                    name='testMethod'
+                    value={selectValue(result.testMethod)}
+                    onChange={selectChange}
+                    onCreateOption={addTestMethod}
+                    onRemoveOption={removeTestMethod}
+                    components={{ Option: customOption }}
+                  />
+                </div>
 
-                {result.method.method3?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Fourth Parameter</label>
-                    <select className='form-select border-dark' name='method4' data-parent='method' onChange={inputHandler} value={result.method.method4}>
-                      <option value="">Choose...</option>
-                      <option value="pH|(1 Soil: 1 H2O)">pH (1 Soil: 1 H2O)</option>
-                      <option value="EC|(mS/cm)">EC (mS/cm)</option>
-                      <option value="%OM">%OM</option>
-                      <option value="%N">%N</option>
-                      <option value="P|(ppm)">P (ppm)</option>
-                      <option value="N|(STK)">N (STK)</option>
-                      <option value="P|(STK)">P (STK)</option>
-                      <option value="K|(STK)">K (STK)</option>
-                      <option value="NO3-N|(ppm)">NO3-N (ppm)</option>
-                      <option value="PO4|(ppm)">PO4 (ppm)</option>
-                      <option value="%MC">%MC</option>
-                      <option value="Cu|(ppm)">Cu (ppm)</option>
-                      <option value="Zn|(ppm)">Zn (ppm)</option>
-                      <option value="Fe|(ppm)">Fe (ppm)</option>
-                      <option value="Mn|(ppm)">Mn (ppm)</option>
-                    </select>
-                  </div>
-                )}
-
-
-                {result.method.method4?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Fifth Parameter</label>
-                    <select className='form-select border-dark' name='method5' data-parent='method' onChange={inputHandler} value={result.method.method5}>
-                      <option value="">Choose...</option>
-                      <option value="pH|(1 Soil: 1 H2O)">pH (1 Soil: 1 H2O)</option>
-                      <option value="EC|(mS/cm)">EC (mS/cm)</option>
-                      <option value="%OM">%OM</option>
-                      <option value="%N">%N</option>
-                      <option value="P|(ppm)">P (ppm)</option>
-                      <option value="N|(STK)">N (STK)</option>
-                      <option value="P|(STK)">P (STK)</option>
-                      <option value="K|(STK)">K (STK)</option>
-                      <option value="NO3-N|(ppm)">NO3-N (ppm)</option>
-                      <option value="PO4|(ppm)">PO4 (ppm)</option>
-                      <option value="%MC">%MC</option>
-                      <option value="Cu|(ppm)">Cu (ppm)</option>
-                      <option value="Zn|(ppm)">Zn (ppm)</option>
-                      <option value="Fe|(ppm)">Fe (ppm)</option>
-                      <option value="Mn|(ppm)">Mn (ppm)</option>
-                    </select>
-                  </div>
-                )}
-                {result.method.method5?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Sixth Parameter</label>
-                    <select className='form-select border-dark' name='method6' data-parent='method' onChange={inputHandler} value={result.method.method6}>
-                      <option value="">Choose...</option>
-                      <option value="pH|(1 Soil: 1 H2O)">pH (1 Soil: 1 H2O)</option>
-                      <option value="EC|(mS/cm)">EC (mS/cm)</option>
-                      <option value="%OM">%OM</option>
-                      <option value="%N">%N</option>
-                      <option value="P|(ppm)">P (ppm)</option>
-                      <option value="N|(STK)">N (STK)</option>
-                      <option value="P|(STK)">P (STK)</option>
-                      <option value="K|(STK)">K (STK)</option>
-                      <option value="NO3-N|(ppm)">NO3-N (ppm)</option>
-                      <option value="PO4|(ppm)">PO4 (ppm)</option>
-                      <option value="%MC">%MC</option>
-                      <option value="Cu|(ppm)">Cu (ppm)</option>
-                      <option value="Zn|(ppm)">Zn (ppm)</option>
-                      <option value="Fe|(ppm)">Fe (ppm)</option>
-                      <option value="Mn|(ppm)">Mn (ppm)</option>
-                    </select>
-                  </div>
-                )}
+                <div className='col-md-6'>
+                  <label className='form-label'>Sample Type</label>
+                  <input type='text' className='form-control border-dark' name='sampleType' value={result.sampleType} onChange={inputHandler} />
+                </div>
               </div>
+
               <div className='d-flex mt-3'>
                 <button
                   type="button"
-                  className="btn btn-primary" onClick={() => {
-                    const testMethod = methodName(result.ChemSelectedMethod)
-                    const methodsArray = [
-                      result.method.method1,
-                      result.method.method2,
-                      result.method.method3,
-                      result.method.method4,
-                      result.method.method5,
-                      result.method.method6
-                    ].filter(method => method && method.trim() !== '');
-
-                    // Map each method to its full name, then join
-                    const selectedMethods = methodsArray
-                      .map(method => ParameterName(method))
-                      .join(', ');
-
-                    setReportDetails({
-                      ...reportDetails,
-                      testMethod: testMethod || selectedMethods
-                    });
+                  className="btn btn-primary"
+                  onClick={() => {
+                    if (!isEditing) {
+                      setReportDetails({
+                        ...reportDetails,
+                        itemNo: roaReport.length + 1
+                      });
+                    }
                     setShowModal(true);
                   }}>
                   <i className="bi bi-plus-lg me-2 fs-6"></i>Add Sample Details
@@ -1039,75 +732,29 @@ function UpdateReport() {
               {/*Table for ROA Details */}
               <div className="row mt-2">
                 <div className="col-12">
-                  <table className="table table-bordered">
-                    <thead className="table-primary">
+                  <table className="table table-bordered border-dark">
+                    <thead className="table-primary border-dark">
                       <tr className='text-center'>
-                        <th rowSpan="4">CUSTOMER CODE</th>
-                        <th rowSpan="2">LAB CODE</th>
-                        <th rowSpan="2">SAMPLE DESCRIPTION</th>
-                        <th colSpan="6">CHEMICAL ANALYSIS RESULT</th>
-                        <th rowSpan="2">TEST METHOD</th>
-                        <th rowSpan="2">ACTION</th>
-                      </tr>
-                      <tr className='text-center'>
-                        <th>{result.method?.method1?.replace('|', ' ')}</th>
-                        <th>{result.method?.method2?.replace('|', ' ')}</th>
-                        <th>{result.method?.method3?.replace('|', ' ')}</th>
-                        <th>{result.method?.method4?.replace('|', ' ')}</th>
-                        <th>{result.method?.method5?.replace('|', ' ')}</th>
-                        <th>{result.method?.method6?.replace('|', ' ')}</th>
+                        {columns.map(col => <th key={col.key}>{col.label}</th>)}
+                        <th>ACTION</th>
                       </tr>
                     </thead>
                     <tbody>
                       {result.roaDetails && result.roaDetails.length > 0 ? (
                         result.roaDetails.map((reportItem, index) => (
                           <tr key={index}>
-                            <td>{reportItem.customerCode}</td>
-                            <td>{reportItem.labCode}</td>
-                            <td>{reportItem.sampleDescription}</td>
+                            {columns.map(col =>
+                              <td key={col.key}>
+                                <input type='text' className='border-0 shadow-none bg-transparent' style={{ boxShadow: 'none', outline: 0, width: '100%' }} name={col.key} data-index={index} data-array='roaReport' onChange={inputHandler} value={reportItem[col.key ?? '']}></input>
+                              </td>
+                            )}
 
-                            <td className='text-center'>{reportItem.results?.method1Results || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.method2Results || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.method3Results || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.method4Results || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.method5Results || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.method6Results || '-'}</td>
-                            <td>{reportItem.testMethod}</td>
                             <td>
-                              <button
-                                type="button"
-                                className="btn btn-sm btn-outline-primary me-2"
-                                onClick={() => {
-                                  const testMethod = methodName(result.ChemSelectedMethod)
-                                  const methodsArray = [
-                                    result.method.method1,
-                                    result.method.method2,
-                                    result.method.method3,
-                                    result.method.method4,
-                                    result.method.method5,
-                                    result.method.method6
-                                  ].filter(method => method && method.trim() !== '');
 
-                                  // Map each method to its full name, then join
-                                  const selectedMethods = methodsArray
-                                    .map(method => ParameterName(method))
-                                    .join(', ');
-
-                                  const resolvedMethod = testMethod || selectedMethods
-                                  setReportDetails({
-                                    ...reportDetails,
-                                    testMethod: resolvedMethod
-                                  });
-                                  openEditModal(index, resolvedMethod);
-                                }}
-                                title="Edit Sample"
-                              >
-                                <i className="bi bi-pencil"></i>
-                              </button>
                               <button
                                 type="button"
                                 className="btn btn-sm btn-outline-danger"
-                                onClick={() => deleteReport(index)}
+                                onClick={() => deleteEntry(index)}
                                 title="Delete Sample"
                               >
                                 <i className="bi bi-trash"></i>
@@ -1117,7 +764,7 @@ function UpdateReport() {
                         ))
                       ) : (
                         <tr>
-                          <td colSpan="11" className="text-center">No samples added yet.</td>
+                          <td colSpan="15" className="text-center">No samples added yet.</td>
                         </tr>
                       )}
                     </tbody>
@@ -1126,292 +773,45 @@ function UpdateReport() {
               </div>
             </div>
 
-            <div className='card p-4 mb-3 mt-3 shadow-sm border'>
-              <h5 className='mb-4 text-primary fw-bold'>Physical Analysis Result</h5>
-              <div className='row g-4 mb-3'>
-                <div className='col-md-2'>
-                  <label className='form-label'>Test Method</label>
-                  <select className='form-select border-dark' name='PhysMethodSelected' value={result.PhysMethodSelected} onChange={inputHandler}>
-                    <option value="">Choose...</option>
-                    <option value="TEXTURE">TEXTURE</option>
-                    <option value="%MC, %WHC, TEXTURE">%MC, %WHC, TEXTURE</option>
-                  </select>
-                </div>
-              </div>
-              <div className='row g-4'>
-                <div className='col-md-2'>
-                  <label className='form-label'>First Parameter</label>
-                  <select type='text' className='date form-select border-dark' name='physical1' data-parent='physicalMethod' onChange={inputHandler} value={result.physicalMethod.physical1}>
-                    <option value="">Choose...</option>
-                    <option value="%MC">%MC</option>
-                    <option value="%WHC">%WHC</option>
-                    <option value="%SAND">%SAND</option>
-                    <option value="%SILT">%SILT</option>
-                    <option value="%CLAY">%CLAY</option>
-                    <option value="CLASSIFICATION">CLASSIFICATION</option>
-                  </select>
-                </div>
-
-                {result.physicalMethod.physical1?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Second Parameter</label>
-                    <select type='text' className='date form-select border-dark' name='physical2' data-parent='physicalMethod' onChange={inputHandler} value={result.physicalMethod.physical2}>
-                      <option value="">Choose...</option>
-                      <option value="%MC">%MC</option>
-                      <option value="%WHC">%WHC</option>
-                      <option value="%SAND">%SAND</option>
-                      <option value="%SILT">%SILT</option>
-                      <option value="%CLAY">%CLAY</option>
-                      <option value="CLASSIFICATION">CLASSIFICATION</option>
-                    </select>
-                  </div>
-                )}
-
-                {result.physicalMethod.physical2?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Third Parameter</label>
-                    <select type='text' className='date form-select border-dark' name='physical3' data-parent='physicalMethod' onChange={inputHandler} value={result.physicalMethod.physical3}>
-                      <option value="">Choose...</option>
-                      <option value="%MC">%MC</option>
-                      <option value="%WHC">%WHC</option>
-                      <option value="%SAND">%SAND</option>
-                      <option value="%SILT">%SILT</option>
-                      <option value="%CLAY">%CLAY</option>
-                      <option value="CLASSIFICATION">CLASSIFICATION</option>
-                    </select>
-                  </div>
-                )}
-
-                {result.physicalMethod.physical3?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Fourth Parameter</label>
-                    <select type='text' className='date form-select border-dark' name='physical4' data-parent='physicalMethod' onChange={inputHandler} value={result.physicalMethod.physical4}>
-                      <option value="">Choose...</option>
-                      <option value="%MC">%MC</option>
-                      <option value="%WHC">%WHC</option>
-                      <option value="%SAND">%SAND</option>
-                      <option value="%SILT">%SILT</option>
-                      <option value="%CLAY">%CLAY</option>
-                      <option value="CLASSIFICATION">CLASSIFICATION</option>
-                    </select>
-                  </div>
-                )}
-
-                {result.physicalMethod.physical4?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Fifth Parameter</label>
-                    <select type='text' className='date form-select border-dark' name='physical5' data-parent='physicalMethod' onChange={inputHandler} value={result.physicalMethod.physical5}>
-                      <option value="">Choose...</option>
-                      <option value="%MC">%MC</option>
-                      <option value="%WHC">%WHC</option>
-                      <option value="%SAND">%SAND</option>
-                      <option value="%SILT">%SILT</option>
-                      <option value="%CLAY">%CLAY</option>
-                      <option value="CLASSIFICATION">CLASSIFICATION</option>
-                    </select>
-                  </div>
-                )}
-
-                {result.physicalMethod.physical5?.trim() !== '' && (
-                  <div className='col-md-2'>
-                    <label className='form-label'>Sixth Parameter</label>
-                    <select type='text' className='date form-select border-dark' name='physical6' data-parent='physicalMethod' onChange={inputHandler} value={result.physicalMethod.physical6}>
-                      <option value="">Choose...</option>
-                      <option value="%MC">%MC</option>
-                      <option value="%WHC">%WHC</option>
-                      <option value="%SAND">%SAND</option>
-                      <option value="%SILT">%SILT</option>
-                      <option value="%CLAY">%CLAY</option>
-                      <option value="CLASSIFICATION">CLASSIFICATION</option>
-                    </select>
-                  </div>
-                )}
-              </div>
-              <div className='d-flex mt-3'>
-                <button
-                  type="button"
-                  className="btn btn-primary" onClick={() => {
-                    const testMethod = methodName(result.PhysMethodSelected)
-                    const methodsArray = [
-                      result.physicalMethod.physical1,
-                      result.physicalMethod.physical2,
-                      result.physicalMethod.physical3,
-                      result.physicalMethod.physical4,
-                      result.physicalMethod.physical5,
-                      result.physicalMethod.physical6
-                    ].filter(method => method && method.trim() !== '');
-
-                    // Map each method to its full name, then join
-                    const selectedMethods = methodsArray
-                      .map(method => ParameterName(method))
-                      .join(', ');
-
-                    const resolvedMethod = testMethod || selectedMethods;
-                    setPhysicalDetails({
-                      ...physicalDetails,
-                      testMethod: resolvedMethod
-                    });
-                    setPhysicalModal(true);
-                  }}>
-                  <i className="bi bi-plus-lg me-2 fs-6"></i>Add Sample Details
-                </button>
-              </div>
-
-              {/*Table for ROA Details */}
-              <div className="row mt-2">
-                <div className="col-12">
-                  <table className="table table-bordered">
-                    <thead className="table-primary">
-                      <tr className='text-center'>
-                        <th rowSpan="4">CUSTOMER CODE</th>
-                        <th rowSpan="2">LAB CODE</th>
-                        <th rowSpan="2">SAMPLE DESCRIPTION</th>
-                        <th colSpan="6">Physical ANALYSIS RESULT</th>
-                        <th rowSpan="2">TEST METHOD</th>
-                        <th rowSpan="2">ACTION</th>
-                      </tr>
-                      <tr className='text-center'>
-                        <th>{result.physicalMethod?.physical1}</th>
-                        <th>{result.physicalMethod?.physical2}</th>
-                        <th>{result.physicalMethod?.physical3}</th>
-                        <th>{result.physicalMethod?.physical4}</th>
-                        <th>{result.physicalMethod?.physical5}</th>
-                        <th>{result.physicalMethod?.physical6}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {result.physicalDetails && result.physicalDetails.length > 0 ? (
-                        result.physicalDetails.map((reportItem, index) => (
-                          <tr key={index}>
-                            <td>{reportItem.customerCode}</td>
-                            <td>{reportItem.labCode}</td>
-                            <td>{reportItem.sampleDescription}</td>
-
-                            <td className='text-center'>{reportItem.results?.physc1Result || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.physc2Result || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.physc3Result || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.physc4Result || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.physc5Result || '-'}</td>
-                            <td className='text-center'>{reportItem.results?.physc6Result || '-'}</td>
-                            <td>{reportItem.testMethod}</td>
-                            <td>
-                              <button
-                                type="button"
-                                className="btn btn-sm btn-outline-primary me-2"
-                                onClick={() => {
-                                  const testMethod = methodName(result.PhysMethodSelected)
-                                  const methodsArray = [
-                                    result.physicalMethod.physical1,
-                                    result.physicalMethod.physical2,
-                                    result.physicalMethod.physical3,
-                                    result.physicalMethod.physical4,
-                                    result.physicalMethod.physical5,
-                                    result.physicalMethod.physical6
-                                  ].filter(method => method && method.trim() !== '');
-
-                                  // Map each method to its full name, then join
-                                  const selectedMethods = methodsArray
-                                    .map(method => ParameterName(method))
-                                    .join(', ');
-
-                                  const resolvedMethod = testMethod || selectedMethods;
-
-                                  setPhysicalDetails({
-                                    ...physicalDetails,
-                                    testMethod: resolvedMethod
-                                  });
-                                  physicalEditModal(index, resolvedMethod);
-                                }}
-                                title="Edit Sample"
-                              >
-                                <i className="bi bi-pencil"></i>
-                              </button>
-                              <button
-                                type="button"
-                                className="btn btn-sm btn-outline-danger"
-                                onClick={() => deletePhysical(index)}
-                                title="Delete Sample"
-                              >
-                                <i className="bi bi-trash"></i>
-                              </button>
-                            </td>
-                          </tr>
-                        ))
-                      ) : (
-                        <tr>
-                          <td colSpan="11" className="text-center">No samples added yet.</td>
-                        </tr>
+            <div className="card p-4 mb-3 mt-3 shadow-sm border">
+              <h5 className='mb-4 text-primary fw-bold'>Interpretation of Results</h5>
+              <table className="table table-bordered border-dark w-50">
+                <thead className="table-primary border-dark">
+                  <tr className='text-center'>
+                    {header.map(header =>
+                      <th key={header.key} colSpan={header.colSpan ?? 1}>
+                        {header.label}
+                      </th>
+                    )}
+                    <th style={{ width: '1%', whiteSpace: 'nowrap' }}></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.interpretationTable?.map((field, index) => (
+                    <tr key={index}>
+                      {table.map(cell =>
+                        <td key={cell.key} className='pb-0 pt-1 px-0'>
+                          <input type='text' className='form-control border border-dark border-0' style={{ boxShadow: 'none', outline: 0, width: '100%' }} name={cell.key} value={field[cell.key] ?? ''} onChange={(e) => interpretInputHandler(index, cell.key, e.target.value)} />
+                        </td>
                       )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
+                      <td>
+                        {result.interpretationTable.length > 1 &&
+                          <button type='button' className='btn btn-sm btn-outline-danger' onClick={() => deleteField(index)}><i className="bi bi-trash"></i></button>
+                        }
 
-            <div className='container-fluid border border-secondary border-1 mt-3'></div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <button type='button' className='btn btn-primary col-2 fw-bold' onClick={addField}>+ Add Row</button>
 
-            <div className='card p-4 mb-3 mt-3 shadow-sm border'>
-              <h5 className='mb-4 text-primary fw-bold'>Interpretation Table</h5>
-              <div>
-                <label className='form-label'>Select result interpretation</label>
-                <select className='form-select border-dark' value={interpretationType} onChange={handleInterpretationTypeChange}>
-                  <option value='water'>Water</option>
-                  <option value='rice and corn'>Rice and Corn</option>
-                  <option value='high value'>High Value</option>
-                  <option value='regular soil'>Regular Soil</option>
-                </select>
-              </div>
-              <div className='row mt-2'>
-                <div className='col-12'>
-                  <table className='table table-bordered border-dark'>
-                    <thead className='table-primary border-dark'>
-                      <tr className='text-center'>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='parameter1' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.parameter1} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='parameter2' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.parameter2} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='parameter3' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.parameter3} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='parameter4' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.parameter4} /></td>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr className='text-center'>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data1' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data1} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data2' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data2} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data3' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data3} /></td>
-                        <td rowSpan='2'><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data4' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data4} /></td>
-                      </tr>
-                      <tr className='text-center'>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data5' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data5} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data6' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data6} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data7' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data7} /></td>
-                      </tr>
-                      <tr className='text-center'>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data8' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data8} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data9' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data9} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data10' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data10} /></td>
-                        <td rowSpan='2'><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data11' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data11} /></td>
-                      </tr>
-                      <tr className='text-center'>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data12' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data12} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data13' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data13} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data14' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data14} /></td>
-
-                      </tr>
-                      <tr className='text-center'>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data15' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data15} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data16' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data16} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data17' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data17} /></td>
-                        <td><input type='text' className='form-control border-0 shadow-none bg-transparent' name='data18' data-parent='interpretation' onChange={inputHandler} value={result.interpretation?.data18} /></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
             </div>
 
 
             <div className='col-md-6 gap-3 offset-md-6 d-flex justify-content-end pe-3'>
               <button type='button' className="btn btn-primary col-md-2" onClick={() => navigate(backRoute)}>Back</button>
-              <button type='submit' className="btn btn-primary col-md-2" onClick={submitForm}>Save</button>
+              <button type='submit' className="btn btn-primary col-md-2" >Save</button>
             </div>
           </form>
 
@@ -1422,66 +822,24 @@ function UpdateReport() {
         onClose={() => {
           setShowModal(false);
           setReportDetails({
-            labCode: '',
-            customerCode: '',
-            sampleDescription: '',
-            results: {
-              method1Results: ''
-            },
-            testMethod: ''
+            itemNo: '',
+            sampleNo: '',
+            fieldSampleID: '',
+            address: '',
+            species: '',
+            age: '',
+            sex: '',
+            result: ''
           });
         }}
         reportDetails={reportDetails}
         onChange={reportInputHandler}
         onSubmit={submitReport}
         isEditing={isEditing}
-        inputLabel={result.method?.method1?.replace('|', ' ')}
-        inputLabel2={result.method?.method2?.replace('|', ' ')}
-        inputLabel3={result.method?.method3?.replace('|', ' ')}
-        inputLabel4={result.method?.method4?.replace('|', ' ')}
-        inputLabel5={result.method?.method5?.replace('|', ' ')}
-        inputLabel6={result.method?.method6?.replace('|', ' ')}
-        inputData1={result.method?.method1}
-        inputData2={result.method?.method2}
-        inputData3={result.method?.method3}
-        inputData4={result.method?.method4}
-        inputData5={result.method?.method5}
-        inputData6={result.method?.method6}
+        counter={counter}
+        setCounter={setCounter}
+        testMethod={result.testMethod}
       />
-
-      <PhysicalModal
-        show={physicalModal}
-        onClose={() => {
-          setPhysicalModal(false)
-          setPhysicalDetails({
-            labCode: '',
-            customerCode: '',
-            sampleDescription: '',
-            results: {
-              physc1Result: ''
-            },
-            testMethod: ''
-          });
-        }}
-        isEditing={isEditing}
-        physicalDetails={physicalDetails}
-        onChange={physicalInputHandler}
-        onSubmit={submitPhysical}
-        inputLabel={result.physicalMethod?.physical1}
-        inputLabel2={result.physicalMethod?.physical2}
-        inputLabel3={result.physicalMethod?.physical3}
-        inputLabel4={result.physicalMethod?.physical4}
-        inputLabel5={result.physicalMethod?.physical5}
-        inputLabel6={result.physicalMethod?.physical6}
-        inputData1={result.physicalMethod?.physical1}
-        inputData2={result.physicalMethod?.physical2}
-        inputData3={result.physicalMethod?.physical3}
-        inputData4={result.physicalMethod?.physical4}
-        inputData5={result.physicalMethod?.physical5}
-        inputData6={result.physicalMethod?.physical6}
-      />
-
-
     </div>
   )
 }

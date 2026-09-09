@@ -195,8 +195,7 @@ function Page1({ request, inputHandler, checkboxHandler }) {
         </div>
       </div>
 
-      <div className='container-fluid shadow-sm border border-secondary border-1 mt-3 mb-3'>
-      </div>
+      
 
       <div className='row gx-3'>
         <div className="col-md-6">
@@ -229,7 +228,7 @@ function Page1({ request, inputHandler, checkboxHandler }) {
               </div>
               <div>
                 <label className='form-label'>Email</label>
-                <input type="text" className="form-control border border-dark" id="email" name='email' value={request.email} onChange={inputHandler} placeholder="xxxx@email.com" />
+                <input type="text" className="form-control border border-dark" id="email" name='email' value={request.email} onChange={inputHandler} placeholder="example@email.com" />
               </div>
             </div>
           </div>
@@ -270,14 +269,14 @@ function Page1({ request, inputHandler, checkboxHandler }) {
 
               <div>
                 <label className='form-label'>Email</label>
-                <input type="text" className="form-control border border-dark" id="clientEmail" name='clientEmail' value={request.clientEmail} onChange={inputHandler} placeholder="xxxx@email.com" />
+                <input type="text" className="form-control border border-dark" id="clientEmail" name='clientEmail' value={request.clientEmail} onChange={inputHandler} placeholder="example@email.com" />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className='container-fluid border border-secondary border-1 mt-3'></div>
+      
 
       <div className='card p-4 mb-3 mt-3 shadow-sm border'>
         <h5 className='mb-4 text-primary fw-bold'>ANIMAL PROFILE</h5>
@@ -505,13 +504,16 @@ function Page1({ request, inputHandler, checkboxHandler }) {
               <div className='d-flex align-items-center gap-2'>
                 <input type='checkbox' className='form-check-input border border-dark' id={`otherChanges-${index}`} name='otherChanges' value={otherChanges} onChange={checkboxHandler} checked={(request.data.otherChanges || []).includes(otherChanges)} />
                 <label className='form-check-label' htmlFor={`otherChanges-${index}`}>{otherChanges}</label>
+                {otherChanges === "Others" && ( 
+                  <input type='text' className='col-4 border-0 border-bottom border-dark' name='otherIllness' value={request.data.otherIllness} onChange={inputHandler} />
+                )}
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className='container-fluid border border-secondary border-1 mt-3'></div>
+      
 
       <div className='card p-4 mb-3 shadow-sm border mt-3'>
         <span className='mb-3 text-primary fw-bold '>PURPOSE</span>

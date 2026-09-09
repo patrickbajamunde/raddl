@@ -24,14 +24,13 @@ import ReportsPage from './interfaces/dco/pages/ReportsPage';
 import RoaData from './interfaces/dco/viewData/RoaData';
 import UpdateReport from './interfaces/dco/pages/UpdateReport';
 import Released from './interfaces/dco/pages/Released';
-import ArfData from './interfaces/dco/viewData/ArfData';
 import ForReleaseRoa from './interfaces/dco/pages/ForReleaseRoa';
 import HVCpage from './interfaces/dco/pages/HVCpage';
 import RicePage from './interfaces/dco/pages/RicePage';
 import GApage from './interfaces/dco/pages/GApage';
 import GenerateReport from './interfaces/dco/forms/GenerateReport';
 import UpdateRequest from './interfaces/dco/pages/UpdateRequest';
-import RabiesData from './interfaces/dco/viewData/RabiesData';
+import RequestData from './interfaces/dco/viewData/RequestData';
 const router = createBrowserRouter([
 
   {
@@ -53,7 +52,6 @@ const router = createBrowserRouter([
       { path: "Research", element: <ResearchPage /> },
       { path: "Reports", element: <ReportsPage /> },
       { path: "reportDetails/:id", element: <RoaData /> },
-      { path: "requestDetails/:id", element: <ArfData /> },
       { path: "updateRoa/:id", element: <UpdateReport /> },
       { path: "Released", element: <Released /> },
       { path: "ForRelease", element: <ForReleaseRoa /> },
@@ -62,7 +60,7 @@ const router = createBrowserRouter([
       { path: "Government Agency", element: <GApage /> },
       { path: "GenerateReport/:id", element: <GenerateReport /> },
       { path: "updateRequest/:id", element: <UpdateRequest/>},
-      { path: "rabiesDetails/:id", element: <RabiesData/>}
+      { path: "requestData/:id", element: <RequestData/>},
     ],
   },
 

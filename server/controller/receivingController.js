@@ -41,6 +41,8 @@ export const getClient = async (req, res) => {
     }
 }
 
+
+//fetch arf data by id without aunthentication
 export const getClientId = async (req, res) => {
     try {
         const id = req.params.id;
@@ -55,7 +57,7 @@ export const getClientId = async (req, res) => {
 }
 
 
-//Fetch Arf data based on user id
+//Fetch Arf data 
 export const userRequest = async (req, res) => {
     try {
         const requestData = await Client.find();

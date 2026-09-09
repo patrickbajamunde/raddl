@@ -31,7 +31,7 @@ function Page3({ request, checkboxHandler, inputHandler }) {
         "Improper collection/transport/storage",
         "Unlabeled/mislabeled",
         "Insufficient samples for the test requested",
-        "Improper/incomplete information/no forms attached",
+        "Improper/incomplete information/no forms ",
         "Decomposition state",
         "Non-brain tissue, improperly fixed",
         "Sample contamination"
@@ -44,7 +44,6 @@ function Page3({ request, checkboxHandler, inputHandler }) {
     ]
     return (
         <>
-            <div className='container-fluid border border-secondary border-1 mt-3 mb-3'></div>
             <div className='row'>
                 <div className='col'>
                     <div className='card p-4 mb-3 shadow-sm border'>

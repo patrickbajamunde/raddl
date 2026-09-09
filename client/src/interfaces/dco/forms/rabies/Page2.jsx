@@ -53,7 +53,7 @@ function Page2({ request, inputHandler, checkboxHandler }) {
 
     return (
         <>
-            <div className='container-fluid border border-secondary border-1 mt-3'></div>
+            
 
             <div className='card p-4 mb-3 shadow-sm border mt-3'>
                 <h5 className='mb-2 text-primary fw-bold'>VICTIM PROFILE</h5>
@@ -187,6 +187,9 @@ function Page2({ request, inputHandler, checkboxHandler }) {
                             <div className='d-flex align-items-center gap-2'>
                                 <input type='checkbox' className='form-check-input border-dark' name='siteOfbite' value={siteOfbite} onChange={checkboxHandler} checked={(request.data.siteOfbite || []).includes(siteOfbite)} />
                                 <label className='form-check-label' htmlFor={`siteOfbite-${index}`}>{siteOfbite}</label>
+                                {siteOfbite === "Other parts" && (
+                                    <input type='text' className='col-4 border-0 border-bottom border-dark' name='otherSiteOfbite' value={request.data.otherSiteOfbite} onChange={inputHandler} />
+                                )}
                             </div>
                         </div>
                     ))}

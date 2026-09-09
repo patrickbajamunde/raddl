@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import DataTable from "react-data-table-component";
 import { useNavigate } from "react-router-dom";
-import ArfGenSample from "../generatePdf/ArfGenSample";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import Arf from "../generatePdf/Arf";
 
 export default function GovtAgency() {
     const [search, setSearch] = useState("");
@@ -79,7 +79,8 @@ export default function GovtAgency() {
         },
         {
             name: "Form",
-            
+            selector: (row) => row.type,
+            sortable: true,
         },
         {
             name: "Action",
@@ -92,12 +93,12 @@ export default function GovtAgency() {
                         type="button"
                         className="btn p-0 border-0"><i className="bi bi-pencil-square text-success "></i>
                     </Link>
-                    <ArfGenSample
+                    <Arf
                         requestId={row._id}
                         icon={<i className="bi bi-box-arrow-down text-primary"></i>}
                         disabledIcon={<i className="bi bi-box-arrow-down text-secondary"></i>}
                     />
-                    <Link to={`/Dco/requestDetails/${row._id}`} state={{from: '/Dco/Government Agency/'}} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
+                    <Link to={`/Dco/requestData/${row._id}`} state={{from: '/Dco/Government Agency/'}} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
                 </div>
             ),
         },

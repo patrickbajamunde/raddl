@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import DataTable from "react-data-table-component";
 import { useNavigate, useParams } from "react-router-dom";
-import ArfGenSample from "../generatePdf/ArfGenSample";
 import UpdateRequest from "../pages/UpdateRGeneral";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import Arf from "../generatePdf/Arf";
 
 export default function Walkin() {
     const [search, setSearch] = useState("");
@@ -85,7 +85,8 @@ export default function Walkin() {
 
         {
             name: "Form",
-            
+            selector: (row) => row.type,
+            sortable: true,
         },
         
         {
@@ -100,12 +101,12 @@ export default function Walkin() {
                         className="btn p-0 border-0"><i className="bi bi-pencil-square text-success "></i></Link>
 
 
-                    <ArfGenSample
+                    <Arf
                         requestId={row._id}
                         icon={<i className="bi bi-box-arrow-down text-primary"></i>}
                         disabledIcon={<i className="bi bi-box-arrow-down text-secondary"></i>}
                     />
-                    <Link to={`/Dco/requestDetails/${row._id}`} state={{from: '/Dco/Walkin/'}} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
+                    <Link to={`/Dco/requestData/${row._id}`} state={{from: '/Dco/Walkin/'}} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
                 </div>
             ),
         },

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import './styles/sidebar.css';
 import image1 from '../components/images/DA2.png';
 
@@ -7,6 +7,8 @@ function Sidebar() {
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const location = useLocation()
+    const hiddenRoutes = ['/Dco/Arf/', '/Dco/Rabies/']
 
     const handleLogout = () => {
         fetch('http://localhost:8003/api/auth/logout', {
@@ -21,6 +23,10 @@ function Sidebar() {
                 }
             })
     }
+
+    if(hiddenRoutes.includes(location.pathname)) return null;
+
+     
 
     return (
         <div>
@@ -123,6 +129,14 @@ function Sidebar() {
                                 </ul>
                             </div>
                         </li>
+                        {/*
+                        <li className='nav-item'>
+                            <Link to="TestForm/" className='nav-link text-white sidebar-link'>
+                                <i className='bi bi-file-earmark-text-fill text-white fs-5 ms-2 me-3' />
+                                <span>Sample General</span>
+                            </Link>
+                        </li>
+                        */}
                     </ul>
                 </div>
 
