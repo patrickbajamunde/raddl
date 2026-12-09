@@ -12,39 +12,12 @@ function LoginPage() {
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
-    e.preventDefault();
-    setError('');
-    try {
-      const res = await axios.post('http://localhost:8003/api/auth/login', {
-        email,
-        password,
-      }, {
-        withCredentials: true,
-      })
-      // Check for a success property or token in the response
-      if (res.status === 200 && res.data && res.data.success) {
-        const role = res.data.role
-        console.log("Role: ", role);
-        if (role === 'dco') {
-          navigate("/Dco/Home")
-        }
-        else if (role === 'analyst') {
-          navigate("/Analysts/Home")
-        }
-        else {
-          setError('User role is not recognized.')
-        }
-      } else {
-        setError('Login failed. Please check your credentials.')
-      }
-    } catch (error) {
-      console.log(error)
-    }
+    navigate("/Dco/Home")
   }
 
   return (
     <div className='card p-4' style={{ maxWidth: '400px', margin: '50px auto', color: '#333', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)' }}>
-      <form onSubmit={handleLogin}>
+      <form>
         <div className='col'>
           <div className="row-auto text-center">
             <img src={image1} alt="description" className='imageDa' />
@@ -54,11 +27,11 @@ function LoginPage() {
           </div>
         </div>
         <label>Username</label>
-        <input type='text' value={email} onChange={e => setEmail(e.target.value)} required className='form-control mb-4'></input>
+        <input type='text' value={email} onChange={e => setEmail(e.target.value)}  className='form-control mb-4'></input>
         <label>Password</label>
-        <input type='password' value={password} onChange={e => setPassword(e.target.value)} required className='form-control mb-4'></input>
+        <input type='password' value={password} onChange={e => setPassword(e.target.value)}  className='form-control mb-4'></input>
 
-        <button type='submit' className='btn btn-primary w-100 mb-4'>
+        <button type='button' onClick={handleLogin} className='btn btn-primary w-100 mb-4'>
           Login
         </button>
         {error && <div style={{ color: 'red' }}>{error}</div>}

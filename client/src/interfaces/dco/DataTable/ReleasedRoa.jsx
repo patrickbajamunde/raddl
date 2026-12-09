@@ -18,17 +18,10 @@ export default function ReleasedRoa() {
     };
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get("http://localhost:8003/api/dbcontrol/released", {
-                });
-                setclient(response.data);
-                setFilteredData(response.data); // Initialize the table with fetched data
-            } catch (error) {
-                console.log("Error while fetching data", error);
-            }
-        };
-        fetchData();
+        const requestList = JSON.parse(localStorage.getItem('roaData')) || [];
+        const releasedOnly = requestList.filter(item => item.status === 'Released');
+        setclient(releasedOnly);
+        setFilteredData(releasedOnly);
     }, []);
 
     //use updateReports API to change status of roa from "for release" to "released"
@@ -109,11 +102,11 @@ export default function ReleasedRoa() {
             cell: (row) => (
                 <div className="d-flex align-items-center gap-2">
 
-                    <GenerateRoa roaId={row._id}
+                    <GenerateRoa roaId={row.id}
                         icon={<i className="bi bi-box-arrow-down text-primary"></i>}
                         disabledIcon={<i className="bi bi-box-arrow-down text-secondary"></i>}
                     />
-                    <Link to={`/Dco/reportDetails/${row._id}`} state={{ from: '/Dco/Released/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
+                    <Link to={`/Dco/reportDetails/${row.id}`} state={{ from: '/Dco/Released/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
                 </div>
             ),
         },

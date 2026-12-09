@@ -112,6 +112,8 @@ function Arf() {
 
     const [step, setStep] = useState(1)
 
+    const navigate = useNavigate();
+
 
 
     const requestIdGenerator = (clientType) => {
@@ -222,24 +224,13 @@ function Arf() {
 
     const submitForm = async (e) => {
         e.preventDefault();
-        const form = { ...request, type: 'GENERAL' };
-        await axios.post("http://localhost:8003/api/client/newClient", form,
-            {
-                withCredentials: true,
-            }
-        )
-            .then((response) => {
-                setRequest({
-                    ...common, data: generalData
-                });
-                setSuccessMessage("Form submitted successfully!");
+        const requestList = JSON.parse(localStorage.getItem('requestData')) || []
+        const form = { ...request, type: 'GENERAL', status: 'for approval', id: String(Date.now()) };
+        localStorage.setItem('requestData', JSON.stringify([...requestList, form]))
 
-                setTimeout(() => setSuccessMessage(""), 3000);
-            })
-            .catch((error) => {
-                console.log(error)
-            })
-    }
+        alert("Form submitted successfully!");
+        navigate('/CustomerForm')
+    };
 
     const handleNext = () => {
         setStep((s) => s + 1);
@@ -264,7 +255,7 @@ function Arf() {
 
                 <div className='position-absolute end-0 pe-4 '>
                     <div className='d-inline-block  pe-3'>
-                        <Link to='/Dco/Home/' className='text-white'>
+                        <Link to='/CustomerForm' className='text-white'>
                             <i class="bi bi-house-fill fs-5"></i>
                         </Link>
 
@@ -287,14 +278,8 @@ function Arf() {
 
                     <form className='mt-5 mb-4' onSubmit={submitForm}>
 
-                        {step === 1 &&
-                            <Page1
-                                request={request}
-                                inputHandler={inputHandler}
-                            />
-                        }
 
-                        {step === 2 &&
+                        {step === 1 &&
                             <Page2
                                 request={request}
                                 inputHandler={inputHandler}
@@ -302,7 +287,7 @@ function Arf() {
                             />
                         }
 
-                        {step === 3 &&
+                        {step === 2 &&
                             <Page3
                                 request={request}
                                 inputHandler={inputHandler}
@@ -310,24 +295,18 @@ function Arf() {
                             />
                         }
 
-                        {step === 4 &&
-                            <Page4
-                                request={request}
-                                inputHandler={inputHandler}
-                                checkboxHandler={checkboxHandler}
-                            />
-                        }
 
-                        {step === 5 &&
+
+                        {step === 3 &&
                             <Page5
                                 setRequest={setRequest}
-                                request={request} 
+                                request={request}
                             />
                         }
 
                         <div className='col d-flex align-item-center justify-content-end gap-3'>
                             <button type="button" className='btn btn-primary px-5' onClick={handleBack} disabled={step === 1}>Back</button>
-                            {step === 5 ?
+                            {step === 3 ?
                                 <button type="button" className="btn btn-success px-5" onClick={submitForm}>Submit</button>
                                 :
                                 <button type="button" className="btn btn-primary px-5" onClick={handleNext}>Next</button>

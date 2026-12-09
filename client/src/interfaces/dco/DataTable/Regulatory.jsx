@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Arf from "../generatePdf/Arf";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import arfMockData from '../../../mockData/Arf-mock';
 
 export default function Regulatory() {
     const [search, setSearch] = useState("");
@@ -19,19 +20,10 @@ export default function Regulatory() {
     };
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get("http://localhost:8003/api/client/userRequest", {
-                });
-
-                const regOnly = response.data.filter(clientData => clientData.clientType === "Regulatory");
-                setclient(regOnly);
-                setFilteredData(regOnly); // Initialize the table with fetched data
-            } catch (error) {
-                console.log("Error while fetching data", error);
-            }
-        };
-        fetchData();
+        const fetchData = JSON.parse(localStorage.getItem('requestData')) || []
+        const regOnly = fetchData.filter(clientData => clientData.clientType === "Regulatory");
+        setclient(regOnly);
+        setFilteredData(regOnly); // Initialize the table with fetched data
     }, []);
 
     const deletRequest = async (arfId) => {
@@ -84,24 +76,24 @@ export default function Regulatory() {
             selector: (row) => row.type,
             sortable: true,
         },
-        
+
         {
             name: "Action",
             cell: (row) => (
                 <div className="d-flex align-items-center gap-2">
-                    <button type="button" className="btn p-0 border-0 " onClick={() => deletRequest(row._id)}><i className="bi bi-trash text-danger "></i></button>
+                    <button type="button" className="btn p-0 border-0 " onClick={() => deletRequest(row.id)}><i className="bi bi-trash text-danger "></i></button>
                     <Link
-                        to={`/Dco/updateRequest/${row._id}`}
-                        state={{from: '/Dco/Regulatory/'}}
+                        to={`/Dco/updateRequest/${row.id}`}
+                        state={{ from: '/Dco/Regulatory/' }}
                         type="button"
                         className="btn p-0 border-0"><i className="bi bi-pencil-square text-success "></i></Link>
 
                     <Arf
-                        requestId={row._id}
+                        requestId={row.id}
                         icon={<i className="bi bi-box-arrow-down text-primary"></i>}
                         disabledIcon={<i className="bi bi-box-arrow-down text-secondary"></i>}
                     />
-                    <Link to={`/Dco/requestData/${row._id}`} state={{from: '/Dco/Regulatory/'}} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
+                    <Link to={`/Dco/requestData/${row.id}`} state={{ from: '/Dco/Regulatory/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
                 </div>
             ),
         },

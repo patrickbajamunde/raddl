@@ -228,6 +228,8 @@ function Rabies() {
     setPage((p) => p - 1)
   }
 
+  const navigate = useNavigate();
+
 
   const requestIdGenerator = (clientType) => {
     const getCategoryId = customerCategory(clientType)
@@ -333,24 +335,13 @@ function Rabies() {
 
   const submitForm = async (e) => {
     e.preventDefault();
-    const form = { ...request, type: 'RABIES' };
-    await axios.post("http://localhost:8003/api/client/newClient", form,
-      {
-        withCredentials: true,
-      }
-    )
-      .then((response) => {
-        setRequest({
-          ...common, data: generalData
-        });
-        setSuccessMessage("Form submitted successfully!");
+    const requestList = JSON.parse(localStorage.getItem('requestData')) || []
+    const form = { ...request, type: 'RABIES', status: 'for approval', id: String(Date.now()) };
+    localStorage.setItem('requestData', JSON.stringify([...requestList, form]))
 
-        setTimeout(() => setSuccessMessage(""), 3000);
-      })
-      .catch((error) => {
-        console.log(error)
-      })
-  }
+    alert("Form submitted successfully!");
+    navigate('/CustomerForm')
+  };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -372,7 +363,7 @@ function Rabies() {
 
         <div className='position-absolute end-0 pe-4 '>
           <div className='d-inline-block  pe-3'>
-            <Link to='/Dco/Home/' className='text-white'>
+            <Link to='/CustomerForm' className='text-white'>
               <i class="bi bi-house-fill fs-5"></i>
             </Link>
 
@@ -413,26 +404,16 @@ function Rabies() {
               />
             }
 
-
             {page === 3 &&
-              <Page3
-                request={request}
-                inputHandler={inputHandler}
-                checkboxHandler={checkboxHandler}
-              />
-            }
-
-            {page === 4 &&
               <Page4
                 setRequest={setRequest}
                 request={request}
               />
             }
 
-
             <div className='col d-flex align-item-center justify-content-end gap-3'>
               <button type="button" className='btn btn-primary px-5' onClick={previousPage} disabled={page === 1}>Back</button>
-              {page === 4 ?
+              {page === 3 ?
                 <button type="button" className="btn btn-success px-5" onClick={submitForm}>Submit</button>
                 :
                 <button type="button" className="btn btn-primary px-5" onClick={nextPage}>Next</button>

@@ -6,10 +6,11 @@ import './styles/arfData.css'
 import Arf from '../generatePdf/Arf'
 
 
-function GeneralData({requestData, setRequestData, id}) {
+function GeneralData({ requestData, setRequestData, id }) {
 
     const location = useLocation();
     const backRoute = location.state?.from || "/Dco/Walkin/";
+    const source = location.state?.source || "";
     const navigate = useNavigate();
 
 
@@ -683,7 +684,7 @@ function GeneralData({requestData, setRequestData, id}) {
 
                     <div className="d-flex flex-wrap gap-2 justify-content-center pb-4 mt-4">
                         <div className="btn btn-primary text-white">
-                            <Arf requestId={requestData ? requestData._id : null}
+                            <Arf requestId={requestData ? requestData.id : null}
                                 icon={<span className='text-white fw-bold'>Generate PDF</span>}
                             />
                         </div>
@@ -691,18 +692,16 @@ function GeneralData({requestData, setRequestData, id}) {
                             <Link
                                 to={`/Dco/updateRequest/${id}`}
                                 type="button"
-                                className="btn p-0 border-0 text-white fw-bold" state={{ from: `/Dco/requestData/${id}` }}>Edit Request
+                                className="btn p-0 border-0 text-white fw-bold" state={{ from: `/Dco/requestData/${id}`, source: backRoute }}>Edit Request
                             </Link>
                         </button>
-                        <button type='button' className="btn btn-success fw-bold text-white" onClick={() => navigate(`/Dco/GenerateReport/${id}`, { state: { from: `/Dco/requestData/${id}` } })}>
+                        <button type='button' className="btn btn-success fw-bold text-white" onClick={() => navigate(`/Dco/GenerateReport/${id}`, { state: { from: `/Dco/requestData/${id}`, source: backRoute } })}>
                             Generate ROA
                         </button>
 
 
-                        <button className="btn btn-danger fw-bold">
-                            <Link to={backRoute} type="button" className="btn p-0 border-0 d-flex align-items-center gap-2">
-                                <span className='text-white fw-bold ps-4 pe-4'>Back</span>
-                            </Link>
+                        <button type="button" className="btn btn-danger fw-bold px-5" onClick={() => navigate(backRoute)}>
+                            Back
                         </button>
                     </div>
                 </div>

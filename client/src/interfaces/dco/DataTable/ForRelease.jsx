@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import GenerateRoa from "../generatePdf/GenerateRoa";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import roaMockData from "../../../mockData/Roa-mock";
 
 export default function ForRelease() {
     const [search, setSearch] = useState("");
@@ -17,20 +18,12 @@ export default function ForRelease() {
         return date.toLocaleDateString('en-US', options);
     };
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get("http://localhost:8003/api/dbcontrol/forRelease", {
-                    withCredentials: true,
-                });
-                setclient(response.data);
-                setFilteredData(response.data); // Initialize the table with fetched data
-            } catch (error) {
-                console.log("Error while fetching data", error);
-            }
-        };
-        fetchData();
-    }, []);
+    useEffect(()=> {
+        const fetchData = JSON.parse(localStorage.getItem('roaData')) || [];
+        const forRealesedOnly = fetchData.filter(item => item.status === 'For release') 
+        setclient(forRealesedOnly);
+        setFilteredData(forRealesedOnly);
+    }, [])
 
     //use updateReports API to change status of roa from "for release" to "released"
     const updateStatus = async (roaId, reportId) => {
@@ -38,17 +31,11 @@ export default function ForRelease() {
             const confirmUpdate = window.confirm(`Do you want to release ${reportId}?`);
             if (!confirmUpdate) return;
 
-            // Call the API to update the status to "Released"
-            const response = await axios.put(
-                `http://localhost:8003/api/report/update/report/${roaId}`,
-                { status: "Released" },
-                { withCredentials: true }
-            );
-
-            // Option 1: Refetch data from the server, or
-            // Option 2: Update state locally; here we update the status in both filteredData and client arrays:
-            setclient(prev => prev.map(item => item._id === roaId ? { ...item, status: "Released" } : item));
-            setFilteredData(prev => prev.map(item => item._id === roaId ? { ...item, status: "Released" } : item));
+            const roaList = JSON.parse(localStorage.getItem('roaData')) || [];
+            const update = roaList.map(item => item.id === roaId ? { ...item, status: "Released" } : item)
+            localStorage.setItem('roaData', JSON.stringify(update))
+            setclient(update);
+            setFilteredData(update);
 
             window.location.reload();
             alert(`Report ${reportId} released successfully.`);
@@ -63,12 +50,10 @@ export default function ForRelease() {
             const confirmDelete = window.confirm("Are you want to delete this report?")
             if (!confirmDelete) return;
 
-            await axios.delete(`http://localhost:8003/api/report/delete/report/${roaDataId}`, {
-                withCredentials: true,
-            })
-
-            setclient(prev => prev.filter(item => item._id !== roaDataId));
-            setFilteredData(prev => prev.filter(item => item._id !== roaDataId));
+            const updatedList = client.filter(item => item.id !== roaDataId)
+            localStorage.setItem('roaData', JSON.stringify(updatedList))
+            setclient(updatedList);
+            setFilteredData(updatedList);
 
             alert("Request deleted successfully.");
         } catch (error) {
@@ -119,7 +104,7 @@ export default function ForRelease() {
             selector: (row) => row.status,
             cell: (row) => (
                 <div className="d-flex justify-content-center">
-                    <button className={`btn btn-sm ${row.status === "Released" ? "btn-success" : row.status === "For release" ? "btn-primary" : "btn-secondary"} text-white`} onClick={() => updateStatus(row._id, row.reportId)}>
+                    <button className={`btn btn-sm ${row.status === "Released" ? "btn-success" : row.status === "For release" ? "btn-primary" : "btn-secondary"} text-white`} onClick={() => updateStatus(row.id, row.reportId)}>
                         {row.status}
                     </button>
                 </div>
@@ -129,13 +114,13 @@ export default function ForRelease() {
             name: "Action",
             cell: (row) => (
                 <div className="d-flex align-items-center gap-2">
-                    <button type="button" className="btn p-0 border-0 " onClick={() => deleteReport(row._id)}><i className="bi bi-trash text-danger "></i></button>
+                    <button type="button" className="btn p-0 border-0 " onClick={() => deleteReport(row.id)}><i className="bi bi-trash text-danger "></i></button>
                     <Link
-                        to={`/Dco/updateRoa/${row._id}`}
+                        to={`/Dco/updateRoa/${row.id}`}
                         type="button"
                         className="btn p-0 border-0"
                         state={{ from: '/Dco/ForRelease/' }}><i className="bi bi-pencil-square text-success "></i></Link>
-                    <Link to={`/Dco/reportDetails/${row._id}`} state={{ from: '/Dco/ForRelease/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
+                    <Link to={`/Dco/reportDetails/${row.id}`} state={{ from: '/Dco/ForRelease/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
                 </div>
             ),
         },

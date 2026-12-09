@@ -103,7 +103,7 @@ const reportSchema = new mongoose.Schema({
     },
 
     dateReceived: {
-        type: Date,
+        type: String,
     },
 
     datePerformed: {
@@ -111,7 +111,7 @@ const reportSchema = new mongoose.Schema({
     },
 
     dateIssued: {
-        type: Date
+        type: String,
     },
 
     reportId: {

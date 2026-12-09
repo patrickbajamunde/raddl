@@ -8,21 +8,15 @@ import { PDFDownloadLink } from '@react-pdf/renderer';
 import { useEffect, useState } from 'react';
 import Rabies from './Rabies';
 import ArfGenSample from './ArfGenSample';
+import arfMockData from '../../../mockData/Arf-mock';
 
 function Arf({ requestId, icon, disabledIcon }) {
     const [request, setRequest] = useState(null)
 
 
     useEffect(() => {
-        // Fetch request data using the requestId passed as a prop
-        axios.get(`http://localhost:8003/api/client/getClient/${requestId}`)
-            .then((response) => {
-                setRequest(response.data);
-            })
-            .catch((error) => {
-                console.error("Error fetching request:", error);
-                setRequest(null);
-            });
+        const fetchData = JSON.parse(localStorage.getItem('requestData')) || []
+        setRequest(fetchData.find(item => item.id === requestId));
     }, [requestId]);
 
     if (!request) {
@@ -32,7 +26,7 @@ function Arf({ requestId, icon, disabledIcon }) {
             </button>
         );
     }
-    
+
 
 
     const handleDownload = async () => {

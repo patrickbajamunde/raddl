@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate, useParams, Link, useLocation } from 'react-router-dom';
 import UpdateRabies from './UpdateRabies';
 import UpdateRGeneral from './UpdateRGeneral';
+import arfMockData from '../../../mockData/Arf-mock';
 
 
 function UpdateRequest() {
@@ -32,14 +33,8 @@ function UpdateRequest() {
     const { id } = useParams();
 
     useEffect(() => {
-        axios.get(`http://localhost:8003/api/client/getClient/${id}`)
-            .then((response) => {
-                setRequest(response.data)
-            })
-            .catch((error) => {
-                console.error("Error fetching report details", error)
-                setRequest(null)
-            })
+        const fetchData = JSON.parse(localStorage.getItem('requestData')) || []
+        setRequest(fetchData.find(item => item.id === id));
     }, [id]);
 
     if (!request) return <p>Loading...</p>

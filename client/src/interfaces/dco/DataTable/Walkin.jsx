@@ -3,6 +3,7 @@ import DataTable from "react-data-table-component";
 import { useNavigate, useParams } from "react-router-dom";
 import UpdateRequest from "../pages/UpdateRGeneral";
 import axios from "axios";
+import arfMockData from '../../../mockData/Arf-mock';
 import { Link } from "react-router-dom";
 import Arf from "../generatePdf/Arf";
 
@@ -21,19 +22,10 @@ export default function Walkin() {
     };
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get("http://localhost:8003/api/client/userRequest", {
-                });
-
-                const walkinOnly = response.data.filter(clientData => clientData.clientType === "Student" || clientData.clientType === "Private" || clientData.clientType === "Farmer");
-                setclient(walkinOnly);
-                setFilteredData(walkinOnly); // Initialize the table with fetched data
-            } catch (error) {
-                console.log("Error while fetching data", error);
-            }
-        };
-        fetchData();
+        const fetchData = JSON.parse(localStorage.getItem('requestData')) || [];
+        const walkinOnly = fetchData.filter(clientData => clientData.clientType === "Student" || clientData.clientType === "Private" || clientData.clientType === "Farmer");
+        setclient(walkinOnly);
+        setFilteredData(walkinOnly); // Initialize the table with fetched data
     }, []);
 
     const deletRequest = async (arfId) => {
@@ -88,25 +80,25 @@ export default function Walkin() {
             selector: (row) => row.type,
             sortable: true,
         },
-        
+
         {
             name: "Action",
             cell: (row) => (
                 <div className="d-flex align-items-center gap-2">
-                    <button type="button" className="btn p-0 border-0 " onClick={() => deletRequest(row._id)}><i className="bi bi-trash text-danger "></i></button>
+                    <button type="button" className="btn p-0 border-0 " onClick={() => deletRequest(row.id)}><i className="bi bi-trash text-danger "></i></button>
                     <Link
-                        to={`/Dco/updateRequest/${row._id}` }
-                        state={{from: '/Dco/Walkin/'}}
+                        to={`/Dco/updateRequest/${row.id}`}
+                        state={{ from: '/Dco/Walkin/' }}
                         type="button"
                         className="btn p-0 border-0"><i className="bi bi-pencil-square text-success "></i></Link>
 
 
                     <Arf
-                        requestId={row._id}
+                        requestId={row.id}
                         icon={<i className="bi bi-box-arrow-down text-primary"></i>}
                         disabledIcon={<i className="bi bi-box-arrow-down text-secondary"></i>}
                     />
-                    <Link to={`/Dco/requestData/${row._id}`} state={{from: '/Dco/Walkin/'}} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
+                    <Link to={`/Dco/requestData/${row.  id}`} state={{ from: '/Dco/Walkin/' }} type="button" className="btn p-0 border-0"><i class="bi bi-eye"></i></Link>
                 </div>
             ),
         },

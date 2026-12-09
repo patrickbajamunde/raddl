@@ -45,6 +45,7 @@ function GenerateReport() {
         labCode: '',
         testMethod: '',
         sampleType: '',
+        status:'for approval'
     }
 
 
@@ -131,7 +132,10 @@ function GenerateReport() {
     const [selectedValue, setSelectedValue] = useState([]);
 
     const location = useLocation();
-    const backRoute = location.state?.from || "/Dco/Walkin/";
+    const from = location.state?.from || "/Dco/Walkin/";
+    const source = location.state?.source || "";
+
+    const backRoute = () => navigate(from, {state: {from: source, source}})
 
     const table = InterpretResults(result.testMethod)
     const header = InterpretResultsHeader(result.testMethod)
@@ -846,7 +850,7 @@ function GenerateReport() {
 
 
                         <div className='col-md-6 gap-3 offset-md-6 d-flex justify-content-end pe-3'>
-                            <button type='button' className="btn btn-primary col-md-2" onClick={() => navigate(backRoute)}>Back</button>
+                            <button type='button' className="btn btn-primary col-md-2" onClick={() => backRoute()}>Back</button>
                             <button className="btn btn-primary col-md-2 fw-bold">Save</button>
                         </div>
                     </form>

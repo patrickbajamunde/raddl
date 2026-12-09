@@ -5,6 +5,7 @@ import { useNavigate, useParams, Link, useLocation } from 'react-router-dom';
 import Page2 from '../forms/rabies/Page2';
 import Page3 from '../forms/rabies/Page3';
 import Page1 from '../forms/rabies/Page1';
+import Page5 from '../forms/rabies/Page5'
 
 function UpdateRabies({ request, setRequest, common }) {
 
@@ -193,8 +194,11 @@ function UpdateRabies({ request, setRequest, common }) {
     const { id } = useParams();
 
     const location = useLocation();
-    const backRoute = location.state?.from || "/Dco/Walkin/";
+    const from = location.state?.from || "/Dco/Walkin/";
+    const source = location.state?.source;
     const navigate = useNavigate();
+
+    const goBack = () => navigate(from, { state: { from: source, source } });
 
 
 
@@ -302,25 +306,13 @@ function UpdateRabies({ request, setRequest, common }) {
 
     const submitForm = async (e) => {
         e.preventDefault();
-        const form = { ...request };
-        await axios.put(`http://localhost:8003/api/client/update/arf/${id}`, form,
-            {
-                withCredentials: true,
-            }
-        )
-            .then((response) => {
-                setRequest({
-                    ...common, data: generalData
-                });
-                setSuccessMessage("Form updated successfully!");
-                navigate(backRoute)
-
-                setTimeout(() => setSuccessMessage(""), 3000);
-            })
-            .catch((error) => {
-                console.log(error)
-            })
+        const requestList = JSON.parse(localStorage.getItem('requestData'));
+        const update = requestList.map(item => item.id === id ? { ...item, ...request } : item)
+        localStorage.setItem('requestData', JSON.stringify(update))
+        alert("Request updated successfully.");
+        navigate('/Dco/AnalysisRequestForms/');
     }
+
 
 
     function formatDateForInput(dateStr) {
@@ -349,6 +341,11 @@ function UpdateRabies({ request, setRequest, common }) {
                     </div>
 
                     <form className='mt-3 mb-4' onSubmit={submitForm}>
+                        <Page5
+                            request={request}
+                            inputHandler={inputHandler}
+                            checkboxHandler={checkboxHandler}
+                        />
 
                         <Page1
                             request={request}
@@ -369,7 +366,7 @@ function UpdateRabies({ request, setRequest, common }) {
                         />
 
                         <div className='col-md-6 gap-3 offset-md-6 d-flex justify-content-end pe-3'>
-                            <button type='button' className="btn btn-primary col-md-2" onClick={() => navigate(backRoute)}>Back</button>
+                            <button type='button' className="btn btn-primary col-md-2" onClick={() => goBack()}>Back</button>
                             <button type="button" className="btn btn-primary col-md-3 fw-bold" onClick={submitForm}>Update Request</button>
                         </div>
                     </form>

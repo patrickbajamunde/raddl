@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useLocation, useNavigate } from 'react-router-dom'
 import GenerateRoa from '../generatePdf/GenerateRoa';
 import { TestMethods } from '../forms/roaTable/ReportTable';
+import roaMockData from '../../../mockData/Roa-mock';
 
 
 function RoaData() {
@@ -15,15 +16,10 @@ function RoaData() {
     const navigate = useNavigate()
 
 
-    useEffect(() => {
-        axios.get(`http://localhost:8003/api/report/reportData/${id}`)
-            .then((response) => {
-                setReportDetails(response.data)
-            })
-            .catch((error) => {
-                console.error("Error fetching report details", error)
-                setReportDetails(null)
-            })
+    useEffect(() => { 
+        const roaData = JSON.parse(localStorage.getItem('roaData')) || [];
+        const report = roaData.find(report => report.id === id)
+        setReportDetails(report);
     }, [id]);
 
     function formatDate(dateStr) {
@@ -59,7 +55,7 @@ function RoaData() {
                                             </div>
                                         </div>
                                         <div className='col border-start border-2 border-opacity-25 border-white'>
-                                            <span className='fs-5 text-decoration-underline'>Request ID: {reportDetails.requestId  }</span>
+                                            <span className='fs-5 text-decoration-underline'>Request ID: {reportDetails.requestId}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -238,7 +234,7 @@ function RoaData() {
 
 
                     <div className="d-flex flex-wrap gap-2 justify-content-center pb-4">
-                        <GenerateRoa roaId={reportDetails ? reportDetails._id : null}
+                        <GenerateRoa roaId={reportDetails ? reportDetails.id : null}
                             copyType="CUSTOMER COPY"
                             copyCode='C'
                             fileType='_Customer_Copy'

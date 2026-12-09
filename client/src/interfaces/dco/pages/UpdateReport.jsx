@@ -9,6 +9,7 @@ import QRCode from 'qrcode';
 import { TestMethods, InterpretResults, InterpretResultsHeader } from '../forms/roaTable/ReportTable';
 import { components } from 'react-select';
 import Creatable from 'react-select/creatable';
+import roaMockData from '../../../mockData/Roa-mock';
 
 function UpdateReport() {
 
@@ -365,45 +366,16 @@ function UpdateReport() {
 
   const submitForm = async (e) => {
     e.preventDefault();
-    const form = { ...result };
-    await axios.put(`http://localhost:8003/api/report/update/report/${id}`, form, {
-      withCredentials: true,
-    })
-      .then((response) => {
-        setResult({
-          customerName: "",
-          customerAddress: "",
-          customerContact: "",
-          dateReceived: "",
-          datePerformed: "",
-          dateIssued: "",
-          reportId: "",
-          analyzedBy: "",
-          sampleSource: "",
-          url: '',
-          qrCode: '',
-          purpose: '',
-          dateCollected: '',
-          labCode: '',
-          testMethod: '',
-          sampleType: '',
-        })
-        console.log("Report created successfully.")
-      })
-      .catch((error) => {
-        console.log(error)
-      })
+    const requestList  = JSON.parse(localStorage.getItem('roaData')) || [];
+    const updated = requestList.map(item => item.id === id ? {...item, ...result} : item)
+    localStorage.setItem('roaData', JSON.stringify(updated))
+    alert("Report updated successfully.");
+    navigate('/Dco/ForRelease/');
   }
 
   useEffect(() => {
-    axios.get(`http://localhost:8003/api/report/reportData/${id}`)
-      .then((response) => {
-        setResult(response.data)
-      })
-      .catch((error) => {
-        console.error("Error fetching report details", error)
-        setResult(null)
-      })
+    const fetchData = JSON.parse(localStorage.getItem('roaData')) || [];
+    setResult(fetchData.find(item => item.id === id))
   }, [id]);
 
 

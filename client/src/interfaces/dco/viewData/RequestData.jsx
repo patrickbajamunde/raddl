@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
+import arfMockData from '../../../mockData/Arf-mock';
 import RabiesData from './RabiesData'
 import GeneralData from './GeneralData'
 import { useParams, useLocation, useNavigate } from 'react-router-dom'
@@ -13,14 +14,8 @@ function RequestData() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        axios.get(`http://localhost:8003/api/client/getClient/${id}`)
-            .then((response) => {
-                setRequestData(response.data)
-            })
-            .catch((error) => {
-                console.error("Request not found", error)
-                setRequestData(null)
-            })
+        const fetchData = JSON.parse(localStorage.getItem('requestData')) || []
+        setRequestData(fetchData.find(item => item.id === id));
     }, [id]);
 
     if (!requestData) return <p>Loading....</p>

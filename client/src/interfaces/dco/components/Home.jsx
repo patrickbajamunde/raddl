@@ -4,11 +4,16 @@ import { FaCartArrowDown, FaUserAlt, FaSafari, FaTasks, FaCar } from 'react-icon
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import 'bootstrap/js/dist/dropdown';
 import 'bootstrap/js/dist/collapse';
-import image3 from '../components/images/corn.png';
-import image4 from '../components/images/search.png';
-import image5 from '../components/images/walk.png';
+import image3 from '../components/images/corn-purple.png';
+import image4 from '../components/images/apple-whole-solid.png';
+import image5 from '../components/images/person-walking-arrow-right-solid.png';
+import image6 from '../components/images/book-open-reader-solid.png';
+import image7 from '../components/images/building-columns-solid.png';
+import image8 from '../components/images/landmark-dome-solid.png';
+import image9 from '../components/images/wheat-awn-solid.png';
 import Dashboard from '../DataTable/Dashboard';
 import axios from "axios";
+import arfMockData  from '../../../mockData/Arf-mock';
 
 
 function Home() {
@@ -22,53 +27,35 @@ function Home() {
   const [riceCount, setRiceCount] = useState(0);
   const [GaCount, setGaCount] = useState(0);
 
+
+  const [counts, setCounts] = useState({
+    reg: 0, corn: 0, lgu: 0, research: 0,
+    walkin: 0, hvc: 0, rice: 0, govtAgency: 0,
+  });
+
+  const countByType = (data, type) => {
+    return data.filter((item) => item.clientType === type).length;
+  }
   useEffect(() => {
-    const fetchRegCount = async () => {
-      try {
-        const resReg = await axios.get("http://localhost:8003/api/dbcontrol/countReg", {
-
-        })
-        const resCorn = await axios.get("http://localhost:8003/api/dbcontrol/countCorn", {
-
-        })
-        const resLgu = await axios.get("http://localhost:8003/api/dbcontrol/countLgu", {
-
-        })
-        const resResearch = await axios.get("http://localhost:8003/api/dbcontrol/countResearch", {
-
-        })
-        const resWalk = await axios.get("http://localhost:8003/api/dbcontrol/countWalkin", {
-
-        })
-        const resHVC = await axios.get("http://localhost:8003/api/dbcontrol/countHVC", {
-
-        })
-        const resRice = await axios.get("http://localhost:8003/api/dbcontrol/countRice", {
-
-        })
-        const resGovtAgency = await axios.get("http://localhost:8003/api/dbcontrol/countGovtAgency", {
-
-        })
-
-        setRegCount(resReg.data.count);
-        setCornCount(resCorn.data.count);
-        setlguCount(resLgu.data.count);
-        setResCount(resResearch.data.count);
-        setWalkinCount(resWalk.data.count);
-        setHvcCount(resHVC.data.count);
-        setRiceCount(resRice.data.count);
-        setGaCount(resGovtAgency.data.count);
-      } catch (error) {
-        console.log("Error while fetching data", error);
-      }
-    }
-    fetchRegCount();
+    setCounts({
+      reg: countByType(arfMockData, "Regulatory"),
+      corn: countByType(arfMockData, "Corn Program"),
+      lgu: countByType(arfMockData, "LGU"),
+      research: countByType(arfMockData, "Research"),
+      rice: countByType(arfMockData, "Rice Program"),
+      hvc: countByType(arfMockData, "High Value Crops Program"),
+      govtAgency: countByType(arfMockData, "Government Agency"),
+      // walk-in: adjust to whatever your app treats as walk-in
+      walkin: arfMockData.filter((item) =>
+        ["Student", "Private", "Farmer"].includes(item.clientType)
+      ).length,
+    });
   }, []);
 
 
   return (
     <>
-      
+
       {/*<div className='content'>
         <div className="row d-flex g-4 px-4 pt-3">
 
@@ -226,7 +213,7 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{walkinCount}</h3>
+                    <h3 className='fs-2'>{counts.walkin}</h3>
                     <p className='fs-5 mb-0'>Walk-in</p>
                   </div>
                   <div className='ms-4'>
@@ -258,10 +245,10 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{regCount}</h3>
+                    <h3 className='fs-2'>{counts.reg}</h3>
                     <p className='fs-5 mb-0'>Regulatory</p>
                   </div>
-                  <i className='bi bi-person fs-1'></i>
+                  <i className="bi bi-shield-fill-check fs-1" style={{ color: "#C7CF6F" }}></i>
                 </div>
                 <div
                   className='d-flex container rounded-bottom-1'
@@ -283,7 +270,7 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{cornCount}</h3>
+                    <h3 className='fs-2'>{counts.corn}</h3>
                     <p className='fs-5 mb-0'>Corn Program</p>
                   </div>
                   <div className='ms-4'>
@@ -315,12 +302,12 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{lguCount}</h3>
+                    <h3 className='fs-2'>{counts.lgu}</h3>
                     <p className='fs-5 mb-0'>LGU</p>
                   </div>
                   <div className='ms-4'>
                     <img
-                      src={image4}
+                      src={image7}
                       alt="description"
                       className='image2-style'
                       style={{ maxWidth: '150px', height: 'auto' }}
@@ -352,7 +339,7 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{HvcCount}</h3>
+                    <h3 className='fs-2'>{counts.hvc}</h3>
                     <p className='fs-5 mb-0'>High Value Crops</p>
                   </div>
                   <div className='ms-4'>
@@ -383,12 +370,12 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{riceCount}</h3>
+                    <h3 className='fs-2'>{counts.rice}</h3>
                     <p className='fs-5 mb-0'>Rice Program</p>
                   </div>
                   <div className='ms-4'>
                     <img
-                      src={image4}
+                      src={image9}
                       alt="description"
                       className='image2-style'
                       style={{ maxWidth: '150px', height: 'auto' }}
@@ -415,12 +402,12 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{GaCount}</h3>
+                    <h3 className='fs-2'>{counts.govtAgency}</h3>
                     <p className='fs-5 mb-0'>Gov. Agency</p>
                   </div>
                   <div className='ms-4'>
                     <img
-                      src={image4}
+                      src={image8}
                       alt="description"
                       className='image2-style'
                       style={{ maxWidth: '150px', height: 'auto' }}
@@ -446,12 +433,12 @@ function Home() {
               <div className='container border border-2 bg-light p-0 shadow-sm rounded'>
                 <div className='d-flex align-items-center mb-3 ms-4 mt-3'>
                   <div className='me-3'>
-                    <h3 className='fs-2'>{resCount}</h3>
+                    <h3 className='fs-2'>{counts.research}</h3>
                     <p className='fs-5 mb-0'>Research</p>
                   </div>
                   <div className='ms-4'>
                     <img
-                      src={image4}
+                      src={image6}
                       alt="description"
                       className='image2-style'
                       style={{ maxWidth: '150px', height: 'auto' }}

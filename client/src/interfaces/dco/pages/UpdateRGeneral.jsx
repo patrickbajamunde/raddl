@@ -306,7 +306,9 @@ function UpdateRGeneral({ request, setRequest }) {
   const { id } = useParams();
 
   const location = useLocation();
-  const backRoute = location.state?.from || "/Dco/Walkin/";
+  const from = location.state?.from || "/Dco/Walkin/";
+  const source = location.state?.source || "";
+  const backRoute = () => navigate(from, { state: { from: source, source } });
 
 
 
@@ -354,20 +356,11 @@ function UpdateRGeneral({ request, setRequest }) {
 
   const submitForm = async (e) => {
     e.preventDefault();
-    const form = { ...request };
-    await axios.put(`http://localhost:8003/api/client/update/arf/${id}`, form,
-      {
-        withCredentials: true,
-      }
-    )
-      .then((response) => {
-        setSuccessMessage("Form updated successfully!");
-        navigate(backRoute)
-        setTimeout(() => setSuccessMessage(""), 3000);
-      })
-      .catch((error) => {
-        console.log(error)
-      })
+    const requestList = JSON.parse(localStorage.getItem('requestData'));
+    const update = requestList.map( item => item.id === id ? {...item, ...request } : item)
+    localStorage.setItem('requestData', JSON.stringify(update))
+    alert("Request updated successfully.");
+    navigate('/Dco/AnalysisRequestForms/');
   }
 
 
@@ -441,6 +434,7 @@ function UpdateRGeneral({ request, setRequest }) {
                   <select id='receivedBy' name='receivedBy' onChange={inputHandler} value={request.data.receivedBy} className='form-select border-dark'>
                     <option value="">Choose...</option>
                     <option value="Fernando T. Almonte JR.">Fernando T. Almonte JR.</option>
+                    <option value="Aprille Ann B. Valenzuela">Aprille Ann B. Valenzuela</option>
 
                   </select>
                 </div>
@@ -947,7 +941,7 @@ function UpdateRGeneral({ request, setRequest }) {
 
 
             <div className='col-md-6 gap-3 offset-md-6 d-flex justify-content-end pe-3'>
-              <button type='button' className="btn btn-primary col-md-2" onClick={() => navigate(backRoute)}>Back</button>
+              <button type='button' className="btn btn-primary col-md-2" onClick={() => backRoute()}>Back</button>
               <button type="button" className="btn btn-primary col-md-3 fw-bold" onClick={submitForm}>Update Request</button>
             </div>
           </form>

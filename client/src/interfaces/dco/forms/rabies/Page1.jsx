@@ -3,6 +3,8 @@ import '../styles/arf.css'
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 function Page1({ request, inputHandler, checkboxHandler }) {
+
+
   const customerCategory = (clientType) => {
     const categoryMap = {
       "Regulatory": "RG",
@@ -139,64 +141,6 @@ function Page1({ request, inputHandler, checkboxHandler }) {
   ]
   return (
     <>
-      <div className='card p-4 mb-3 shadow-sm border'>
-        <h5 className='mb-4 text-primary fw-bold'>Request Details</h5>
-        <div className="row g-4">
-          <div className='col-md-6'>
-            <label className='form-label'>Type Of Customer</label>
-            <select id='clientType' name="clientType" onChange={inputHandler} value={request.clientType} className='form-select border-dark'>
-              <option value="">Choose...</option>
-              <option value="Regulatory">Regulatory</option>
-              <option value="Corn Program">Corn Program</option>
-              <option value="Rice Program">Rice Program</option>
-              <option value="LGU">LGU</option>
-              <option value="Student">Student</option>
-              <option value="Private">Private</option>
-              <option value="Farmer">Farmer</option>
-              <option value="Government Agency">Government Agency</option>
-              <option value="High Value Crops Program">High Value Crops Program</option>
-              <option value="Research">Research</option>
-            </select>
-          </div>
-
-          <div className='col-md-6'>
-            <label className='form-label'>Laboratory Accession Number</label>
-            <input type='text' className='form-control border border-dark' id='labAccessionNumber' name='labAccessionNumber' onChange={inputHandler} value={request.labAccessionNumber} />
-          </div>
-
-          <div className="col-md-6">
-            <label className='form-label'>Record ID</label>
-            <input type="text" className="form-control border border-dark" id="recordId" name="recordId" onChange={inputHandler} value={request.recordId} placeholder="Auto-generated" />
-          </div>
-          <div className='col-md-6'>
-            <label className='form-label'>Request ID</label>
-            <input type="text" className="form-control border border-dark" id="requestId" name="requestId" onChange={inputHandler} value={request.requestId} placeholder="Auto-generated" />
-          </div>
-          <div className='col-md-6'>
-            <label className='form-label'>Date Submitted</label>
-            <input type="date" className="form-control border border-dark" id="dateSubmitted" name='dateSubmitted' value={request.data.dateSubmitted} onChange={inputHandler} />
-          </div>
-          <div className='col-md-6'>
-            <label className='form-label'>Received By</label>
-            <select id='receivedBy' name='receivedBy' onChange={inputHandler} value={request.data.receivedBy} className='form-select border-dark'>
-              <option value="">Choose...</option>
-              <option value="Fernando T. Almonte JR.">Fernando T. Almonte JR.</option>
-
-            </select>
-          </div>
-          <div className='col-md-6'>
-            <label className='form-label'>Time</label>
-            <input type="time" className="form-control border border-dark" id="samplingTime" name='samplingTime' value={request.data.samplingTime} onChange={inputHandler} />
-          </div>
-          <div className='col-md-6'>
-            <label className='form-label'>Date Collected</label>
-            <input type="date" className="form-control border border-dark" id="dateCollected" name='dateCollected' value={request.data.dateCollected} onChange={inputHandler} />
-          </div>
-        </div>
-      </div>
-
-      
-
       <div className='row gx-3'>
         <div className="col-md-6">
           <div className='card p-4 shadow-sm border'>
@@ -276,7 +220,7 @@ function Page1({ request, inputHandler, checkboxHandler }) {
         </div>
       </div>
 
-      
+
 
       <div className='card p-4 mb-3 mt-3 shadow-sm border'>
         <h5 className='mb-4 text-primary fw-bold'>ANIMAL PROFILE</h5>
@@ -504,7 +448,7 @@ function Page1({ request, inputHandler, checkboxHandler }) {
               <div className='d-flex align-items-center gap-2'>
                 <input type='checkbox' className='form-check-input border border-dark' id={`otherChanges-${index}`} name='otherChanges' value={otherChanges} onChange={checkboxHandler} checked={(request.data.otherChanges || []).includes(otherChanges)} />
                 <label className='form-check-label' htmlFor={`otherChanges-${index}`}>{otherChanges}</label>
-                {otherChanges === "Others" && ( 
+                {otherChanges === "Others" && (
                   <input type='text' className='col-4 border-0 border-bottom border-dark' name='otherIllness' value={request.data.otherIllness} onChange={inputHandler} />
                 )}
               </div>
@@ -513,7 +457,7 @@ function Page1({ request, inputHandler, checkboxHandler }) {
         </div>
       </div>
 
-      
+
 
       <div className='card p-4 mb-3 shadow-sm border mt-3'>
         <span className='mb-3 text-primary fw-bold '>PURPOSE</span>

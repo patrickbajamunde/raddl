@@ -18,20 +18,12 @@ export default function GovtAgency() {
     };
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get("http://localhost:8003/api/client/userRequest", {
-                });
-
-                const regOnly = response.data.filter(clientData => clientData.clientType === "Government Agency");
-                setclient(regOnly);
-                setFilteredData(regOnly); // Initialize the table with fetched data
-            } catch (error) {
-                console.log("Error while fetching data", error);
-            }
-        };
-        fetchData();
+        const requestList = JSON.parse(localStorage.getItem('requestData')) || [];
+        const govtOnly = requestList.filter(clientData => clientData.clientType === 'Government Agency');
+        setclient(govtOnly);
+        setFilteredData(govtOnly);
     }, []);
+    
     const deletRequest = async (arfId) => {
         try {
             //confirm first if the user wants to delete the data

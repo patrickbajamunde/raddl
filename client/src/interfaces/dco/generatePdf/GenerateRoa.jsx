@@ -8,20 +8,16 @@ import { useEffect, useState } from 'react';
 import { RoaTableConfig, RoaDataRowConfig, OverlayConfig, InterpretDataTableConfig } from './tableConfig/RoaTable';
 import { InterpretResults, InterpretResultsHeader } from '../forms/roaTable/ReportTable';
 import { RoaRemarsk } from './tableConfig/RoaRemarks';
+import roaMockData from '../../../mockData/Roa-mock';
 
 const GenerateRoa = ({ roaId, icon, disabledIcon, copyType, fileType, copyCode }) => {
 
     const [report, setReport] = useState(null)
 
     useEffect(() => {
-        axios.get(`http://localhost:8003/api/report/reportData/${roaId}`)
-            .then((response) => {
-                setReport(response.data);
-            })
-            .catch((error) => {
-                console.error("Error fetching report data:", error);
-                setReport(null);
-            })
+        const roaData = JSON.parse(localStorage.getItem('roaData')) || [];
+        const report = roaData.find(report => report.id === roaId)
+        setReport(report)
     }, [roaId]);
 
     const formatDate = (dateStr) => {
@@ -441,7 +437,7 @@ const GenerateRoa = ({ roaId, icon, disabledIcon, copyType, fileType, copyCode }
                                 </View>
                             )}
                         </View>
-                        {report.interpretationTable.map((item, index) => (
+                        {report?.interpretationTable?.map((item, index) => (
                             <View key={index} style={[styles.row, { width: '100%' }]}>
                                 {InterpretDataTable.map((row, index) =>
                                     <View key={row.key} style={report.testMethod === 'INFLUENZA A VIRUS ANTIBODY DETECTION - ELISA' ? [{ fontFamily: 'Cambria', }] : [styles.roaCell, { width: row.width, alignItems: 'center' }]}>
@@ -515,8 +511,8 @@ const GenerateRoa = ({ roaId, icon, disabledIcon, copyType, fileType, copyCode }
 
                     <View style={[styles.footer, { position: 'absolute', bottom: 20, left: 20, }]} fixed>
                         <View style={[styles.font]}>
-                            <Text>ILD5-RADDL-FR-005-0</Text>
-                            <Text>Effectivity Date: March 17, 2026</Text>
+                            <Text>ILD5-RADDL-FR-005-2</Text>
+                            <Text>Effectivity Date: June 30, 2026</Text>
                         </View>
                     </View>
 

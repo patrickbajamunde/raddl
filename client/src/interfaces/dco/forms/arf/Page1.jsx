@@ -47,6 +47,7 @@ function Page1({request, inputHandler}) {
                     <select id='receivedBy' name='receivedBy' onChange={inputHandler} value={request.data.receivedBy} className='form-select border-dark'>
                         <option value="">Choose...</option>
                         <option value="Fernando T. Almonte JR.">Fernando T. Almonte JR.</option>
+                        <option value="Aprille Ann B. Valenzuela">Aprille Ann B. Valenzuela</option>
 
                     </select>
                 </div>

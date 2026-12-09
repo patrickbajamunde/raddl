@@ -384,36 +384,9 @@ function RoaForm() {
 
   const submitForm = async (e) => {
     e.preventDefault();
-    const form = { ...result, roaDetails: roaReport };
-    await axios.post("http://localhost:8003/api/report/newReport", form, {
-      withCredentials: true,
-    })
-      .then((response) => {
-        setRoaReport([])
-        setResult({
-          customerName: "",
-          customerAddress: "",
-          customerContact: "",
-          dateReceived: "",
-          datePerformed: "",
-          dateIssued: "",
-          reportId: "",
-          analyzedBy: "",
-          sampleSource: "",
-          url: '',
-          qrCode: '',
-          purpose: '',
-          dateCollected: '',
-          labCode: '',
-          testMethod: '',
-          sampleType: '',
-        })
-        setInputs([])
-        console.log("Report created successfully.")
-      })
-      .catch((error) => {
-        console.log(error)
-      })
+    const form = { ...result, roaDetails: roaReport, id: String(Date.now()) };
+    const roaData  = JSON.parse(localStorage.getItem('roaData')) || [];
+    localStorage.setItem('roaData', JSON.stringify([...roaData, form]))
   }
 
   const addField = () => {
@@ -825,7 +798,7 @@ function RoaForm() {
 
 
             <div className='col-md-6 gap-3 offset-md-6 d-flex justify-content-end pe-3'>
-              <button className="btn btn-primary col-md-2">Save</button>
+              <button type='submit' className="btn btn-primary col-md-2">Save</button>
             </div>
           </form>
 

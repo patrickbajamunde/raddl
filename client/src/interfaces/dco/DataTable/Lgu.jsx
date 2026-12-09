@@ -19,19 +19,10 @@ export default function Lgu() {
     };
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get("http://localhost:8003/api/client/userRequest",{
-                });
-
-                const regOnly = response.data.filter(clientData => clientData.clientType === "LGU");
-                setclient(regOnly);
-                setFilteredData(regOnly); // Initialize the table with fetched data
-            } catch (error) {
-                console.log("Error while fetching data", error);
-            }
-        };
-        fetchData();
+        const requestList = JSON.parse(localStorage.getItem('requestData')) || []
+        const lguOnly = requestList.filter(clientData => clientData.clientType === 'LGU')
+        setclient(lguOnly);
+        setFilteredData(lguOnly);
     }, []);
 
     const deletRequest = async (arfId) => {
